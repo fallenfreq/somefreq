@@ -50,31 +50,33 @@ branch.
 
 ## Commands
 
-| Command                   | What it does                                                                                        |
-| ------------------------- | --------------------------------------------------------------------------------------------------- |
-| `pnpm dev`                | Build the site as you edit; serve it at 8788                                                        |
-| `pnpm dev:vite`           | Vite at 5173, with hot reload, passing API calls to 8788                                            |
-| `pnpm build`              | Build the site, no type check. Cloudflare's build                                                   |
-| `pnpm start`              | The checks' server: build, migrate and seed its own local D1, then serve at 8792 as deployed        |
-| `pnpm preview`            | Vite's preview of the build                                                                         |
-| `pnpm type-check`         | Type-check the site                                                                                 |
-| `pnpm lint`               | ESLint with auto-fix                                                                                |
-| `pnpm format`             | Prettier, rewriting every file it covers                                                            |
-| `pnpm test`               | Tests (`test/`)                                                                                     |
-| `pnpm test:ui`            | Browser checks (Playwright, `e2e/`) in the installed Chrome, against the server `pnpm start` starts |
-| `pnpm migrate`            | Generate the migration for a change to Somefreq's own tables (`server/schemas`)                     |
-| `pnpm migrate:gather`     | Gather the platform's and Somefreq's migrations into `gathered/` (`sitefreq-migrations`)            |
-| `pnpm migrate:list:local` | Gather, then list the migrations local D1 hasn't applied                                            |
-| `pnpm migrate:list:live`  | The same for production D1                                                                          |
-| `pnpm migrate:push:local` | Gather the platform's and Somefreq's migrations; apply them to local D1                             |
-| `pnpm migrate:push:live`  | Gather, then apply them to production D1                                                            |
-| `pnpm seed:local`         | Replace local D1's design with the platform's seed, and store the stylesheet built from it          |
-| `pnpm seed:live`          | The same for production D1: says what it replaces and asks first                                    |
-| `pnpm themes:check:local` | Check what the theme tables store in local D1 (`sitefreq-check-themes`); only reads                 |
-| `pnpm themes:check:live`  | The same for production D1                                                                          |
-| `pnpm seed:site:local`    | Add Somefreq's own seed (`seed.sql`, its menu's collections) to local D1 where missing              |
-| `pnpm seed:site:live`     | The same for production D1                                                                          |
-| `pnpm logging`            | Follow the live Worker's logs (`wrangler tail`)                                                     |
+| Command                     | What it does                                                                                        |
+| --------------------------- | --------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                  | Build the site as you edit; serve it at 8788                                                        |
+| `pnpm dev:vite`             | Vite at 5173, with hot reload, passing API calls to 8788                                            |
+| `pnpm build`                | Build the site, no type check. Cloudflare's build                                                   |
+| `pnpm start`                | The checks' server: build, migrate and seed its own local D1, then serve at 8792 as deployed        |
+| `pnpm preview`              | Vite's preview of the build                                                                         |
+| `pnpm type-check`           | Type-check the site                                                                                 |
+| `pnpm lint`                 | ESLint with auto-fix                                                                                |
+| `pnpm format`               | Prettier, rewriting every file it covers                                                            |
+| `pnpm test`                 | Tests (`test/`)                                                                                     |
+| `pnpm test:ui`              | Browser checks (Playwright, `e2e/`) in the installed Chrome, against the server `pnpm start` starts |
+| `pnpm migrate`              | Generate the migration for a change to Somefreq's own tables (`server/schemas`)                     |
+| `pnpm migrate:gather`       | Gather the platform's and Somefreq's migrations into `gathered/` (`sitefreq-migrations`)            |
+| `pnpm migrate:list:local`   | Gather, then list the migrations local D1 hasn't applied                                            |
+| `pnpm migrate:list:live`    | The same for production D1                                                                          |
+| `pnpm migrate:push:local`   | Gather the platform's and Somefreq's migrations; apply them to local D1                             |
+| `pnpm migrate:push:live`    | Gather, then apply them to production D1                                                            |
+| `pnpm migrate:list:staging` | The same list for staging's D1 ("Staging")                                                          |
+| `pnpm migrate:push:staging` | Gather, then apply them to staging's D1                                                             |
+| `pnpm seed:local`           | Replace local D1's design with the platform's seed, and store the stylesheet built from it          |
+| `pnpm seed:live`            | The same for production D1: says what it replaces and asks first                                    |
+| `pnpm themes:check:local`   | Check what the theme tables store in local D1 (`sitefreq-check-themes`); only reads                 |
+| `pnpm themes:check:live`    | The same for production D1                                                                          |
+| `pnpm seed:site:local`      | Add Somefreq's own seed (`seed.sql`, its menu's collections) to local D1 where missing              |
+| `pnpm seed:site:live`       | The same for production D1                                                                          |
+| `pnpm logging`              | Follow the live Worker's logs (`wrangler tail`)                                                     |
 
 Sample collections and pages for trying the site locally: `sample-data/collections.sql`
 (`pnpm exec wrangler d1 execute DB --local --file sample-data/collections.sql`). The home page, if
@@ -101,11 +103,13 @@ commands here run as `pnpm exec wrangler …`.
   `main`: root directory `/`, build command `pnpm build`, deploy command
   `pnpm exec wrangler deploy --env=""` (the repo's own wrangler; `--env=""` names the top level,
   production, as the config also has the checks' environment). Node comes from `.node-version`, pnpm
-  from `packageManager` in `package.json`. Preview builds are off. Build watch paths: include `*`,
-  exclude `*.md` and `.github/*`, so a push of only docs or workflows doesn't deploy. The checks
+  from `packageManager` in `package.json`. Preview builds are on, for staging ("Staging"): their own
+  build settings, the same but for the preview command. Build
+  watch paths: include `*`, exclude `*.md` and `.github/*`, so a push of only docs or workflows doesn't deploy. The checks
   run on GitHub, never in Cloudflare's build.
 - **Its address:** somefreq.com, from `wrangler.toml`'s `routes` (a custom domain: Cloudflare makes
-  its DNS record and certificate). With a route set, the workers.dev address is off.
+  its DNS record and certificate). With a route set, the workers.dev address is off; previews and
+  versions have workers.dev addresses of their own ("Staging").
 - **The route and dev:** `wrangler dev` gives the server the route's address (somefreq.com) in
   place of the one the browser used, unless told `--infer-origin-from-routes=false`, which the
   `dev` and `start` commands pass. Without it, signing in on the dev server comes back to somefreq.com, which
@@ -114,7 +118,8 @@ commands here run as `pnpm exec wrangler …`.
 ### D1
 
 `somefreq`, bound as `DB`; its id (`77afa984-126b-48a1-b916-d26b9bc4c4e0`) is in `wrangler.toml`.
-Every deployment shares it. Its migrations and how they're applied: "Applying a migration on live",
+Every deployment shares it; staging has its own ("Staging"). Its migrations and how they're
+applied: "Applying a migration on live",
 and Sitefreq's [database doc, "How we use it", "Migrations"](https://github.com/fallenfreq/sitefreq/blob/main/docs/database.md#how-we-use-it). Time Travel (`wrangler d1 time-travel`) puts it
 back to an earlier moment.
 
@@ -125,6 +130,36 @@ Restoring it, and the design's version after a restore: Sitefreq's [hosting doc,
 The pictures people add are kept in Workers KV, in the namespace `somefreq-pictures`, bound as
 `PICTURES`; its id is in `wrangler.toml`. The free plan's room, and what a restore of D1 does to them:
 Sitefreq's [hosting doc, "Pictures"](https://github.com/fallenfreq/sitefreq/blob/main/docs/hosting.md#pictures).
+
+### Staging
+
+A pre-release of Sitefreq is tried here before it goes on somefreq.com: the `rc` branch's preview,
+at `https://rc-somefreq.somefreq.workers.dev` (Worker Previews; Sitefreq's T-313). Cloudflare marks
+it for search engines to leave out.
+
+- **Trying one:** make `rc` from `main`, install the pre-release's exact version there ("Updating
+  Sitefreq"), `pnpm migrate:push:staging`, then push `rc`, which Cloudflare builds. Once the real
+  release is out, it's installed on `main` as any update is.
+- **Its settings:** `wrangler.toml`'s `previews` block, as a preview takes none of production's:
+  its own D1, `somefreq-staging`, and pictures storage, `somefreq-staging-pictures`; signing in
+  through the dev project's Web app ("Zitadel"). Wrangler's migrations command doesn't read the
+  `previews` block, so the staging migrate commands name the database in a config of their own,
+  `wrangler.preview-migrations.toml`; the pictures storage is reached by its id
+  (`--namespace-id`).
+- **Its secrets** are the previews' own, set once with
+  `pnpm exec wrangler preview base-config secret put <name>`: `OIDC_CLIENT_SECRET` (the dev Web
+  app's), `SESSION_SECRET` and `GOOGLE_MAPS_API_KEY`. One set later reaches only new previews; for
+  `rc`'s, `pnpm exec wrangler preview secret put <name> --name rc`.
+- **Its data:** a copy of live's, taken by hand (Sitefreq's T-313), the sign-in sessions left out,
+  so a pre-release meets real pages and its migrations never touch live's.
+- **Only `rc`:** Cloudflare builds a preview for every branch but `main`, with no way to choose
+  which, and every preview would share staging's data. So the preview command, in the Worker's
+  build settings (Previews Base), deploys only on `rc`:
+  `if [ "$WORKERS_CI_BRANCH" = rc ]; then pnpm exec wrangler preview; else echo "Only the rc branch has a preview"; fi`
+  (`pnpm exec`, as `npx` refuses the repo, which asks for pnpm).
+- **Version addresses:** `preview_urls` also gives each deployed version an address of its own,
+  which runs on live's data. It can't sign anyone in (the provider knows only somefreq.com's), so it
+  shows only what somefreq.com shows anyone.
 
 ### Settings
 

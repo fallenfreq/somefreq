@@ -1,0 +1,10 @@
+# Staging's database, for the staging migrate commands only (README.md, "Staging"): Wrangler's
+# migrations command doesn't read wrangler.toml's previews block, so Cloudflare's way is a config of
+# its own naming the same database
+# (https://developers.cloudflare.com/workers/previews/resources/#d1-migrations).
+[[d1_databases]]
+binding = "DB"
+database_name = "somefreq-staging"
+database_id = "032a599f-92a4-4be2-a10d-a2efa42463e1"
+migrations_dir = "gathered"
+migrations_pattern = "gathered/**/migration.sql"

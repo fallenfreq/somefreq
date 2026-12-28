@@ -33,6 +33,8 @@
 		"migrate:list:live": "sitefreq-migrations && wrangler d1 migrations list DB --remote",
 		"migrate:push:local": "sitefreq-migrations && wrangler d1 migrations apply DB --local",
 		"migrate:push:live": "sitefreq-migrations && wrangler d1 migrations apply DB --remote",
+		"migrate:list:staging": "sitefreq-migrations && wrangler d1 migrations list DB --remote --config wrangler.preview-migrations.toml",
+		"migrate:push:staging": "sitefreq-migrations && wrangler d1 migrations apply DB --remote --config wrangler.preview-migrations.toml",
 		"seed:local": "sitefreq-seed local",
 		"seed:live": "sitefreq-seed live",
 		"themes:check:local": "sitefreq-check-themes local",
