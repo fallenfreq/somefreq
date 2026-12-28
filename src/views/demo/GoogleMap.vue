@@ -55,7 +55,7 @@ const addMarkerSwitch = ref<typeof AddMarkerSwitch | null>(null)
 
 // The map can't show because of Google: it refused the key, or its script couldn't load. The map
 // and its controls go. A key that isn't set is the server's refusal, which the app's own error
-// handling words (docs/sites.md, "Its calls").
+// handling words (Sitefreq's docs/sites.md, "Its calls").
 const showMapCantShow = (why: string) => {
 	mapStore.setMap(null)
 	notify({ message: why, variant: 'danger' })

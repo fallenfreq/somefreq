@@ -1,5 +1,5 @@
-// From somefreq/: pnpm test. Somefreq's own themes build on the platform's seed with no warnings, as
-// the seed's own must: a release that would change how one draws says so here, not on the site.
+// Run by `pnpm test`. Somefreq's own themes build on the platform's seed with no warnings, as the
+// seed's own must: a release that would change how one draws says so here, not on the site.
 import { buildSeedWith } from '@sitefreq/api/themeFileBuild'
 import assert from 'node:assert/strict'
 import { globSync, readFileSync } from 'node:fs'

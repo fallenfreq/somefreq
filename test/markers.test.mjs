@@ -1,5 +1,5 @@
-// From somefreq/: pnpm test. Somefreq's calls are read as they are (Node runs TypeScript), the
-// platform's from its build (api/dist): `pnpm dev` or its build keeps that up to date.
+// Run by `pnpm test`. Somefreq's calls are read as they are (Node runs TypeScript), the
+// platform's from the installed package.
 import { createMemoryD1 } from '@sitefreq/api/d1Memory'
 import { siteMigrations } from '@sitefreq/api/migrations'
 import { drizzle } from 'drizzle-orm/d1'
@@ -13,8 +13,9 @@ const db = drizzle(createMemoryD1(siteMigrations(somefreqDir)))
 const signedIn = { checkedUser: async () => ({ roles: [] }) }
 const { somefreq } = somefreqCalls.createCaller({ db, session: signedIn, env: {} })
 
-// An update could send a marker's tags whole, replacing the ones it had (docs/database.md, "A
-// write sends only what changed"); nothing sent them, as tags are added and taken off one at a time.
+// An update could send a marker's tags whole, replacing the ones it had (Sitefreq's
+// docs/database.md, "A write sends only what changed"); nothing sent them, as tags are added and
+// taken off one at a time.
 test("a marker's update changes its fields, and is refused its tags", async () => {
 	const { marker } = await somefreq.mapMarker.insert({
 		title: 'Kept',

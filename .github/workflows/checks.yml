@@ -1,0 +1,45 @@
+# Every branch pushed: lint, formatting, type check, build and tests, then the browser checks in
+# Chrome against a server started as a deployed site runs, on a fresh local database. Cloudflare
+# deploys each push to main, so GitHub takes a commit on main only once this has passed on it
+# elsewhere (a ruleset on main).
+# Not on main itself: what's pushed there has passed already.
+name: Checks
+
+on:
+    push:
+        branches-ignore: [main]
+
+jobs:
+    checks:
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        env:
+            WRANGLER_HIDE_BANNER: true
+        steps:
+            - uses: actions/checkout@v7
+            # pnpm's version comes from packageManager in package.json.
+            - uses: pnpm/action-setup@v6
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+                  cache: pnpm
+            - run: pnpm install --frozen-lockfile
+            - run: pnpm exec eslint .
+            - run: pnpm exec prettier --check .
+            - run: pnpm type-check
+            - run: pnpm build
+            - run: pnpm test
+            # The example's local addresses and insecure cookies, and secrets made for this run. The
+            # example's empty settings are left out, as an empty one would replace wrangler.toml's.
+            - name: Development's settings
+              run: |
+                  grep -v '= ""' .dev.vars.example > .dev.vars
+                  echo "OIDC_CLIENT_SECRET = \"$(openssl rand -hex 16)\"" >> .dev.vars
+                  echo "SESSION_SECRET = \"$(openssl rand -hex 32)\"" >> .dev.vars
+            # Chrome comes with the machine. Starts the checks' server, `pnpm start`, which builds,
+            # migrates and seeds the checks' own database (playwright.config.ts).
+            - run: pnpm exec playwright test
+            # What the theme tables store, in the database the checks just ran on.
+            - run: pnpm themes:check:local
+              env:
+                  CLOUDFLARE_ENV: checks

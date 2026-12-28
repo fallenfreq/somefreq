@@ -1,0 +1,4 @@
+# Besides what .gitignore lists, which Prettier skips too: the files pnpm writes.
+package.json
+pnpm-lock.yaml
+pnpm-workspace.yaml

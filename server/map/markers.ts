@@ -44,8 +44,8 @@ const insertMarkerValidator = markerInput
 	.pick({ title: true, lat: true, lng: true })
 	.extend({ tags: tagNames })
 
-// Not the tags, which are added and taken off one at a time (docs/database.md, "A write sends only
-// what changed"). Strict, so tags sent here are refused, not dropped unsaved.
+// Not the tags, which are added and taken off one at a time (Sitefreq's docs/database.md, "A write
+// sends only what changed"). Strict, so tags sent here are refused, not dropped unsaved.
 const updateMarkerValidator = markerInput
 	.pick({ title: true, lat: true, lng: true })
 	.partial()

@@ -1,6 +1,6 @@
 // Somefreq's map: its markers, the tags people give them, and which marker has which tag. Each
-// name carries Somefreq's, so a platform update can never clash with it (docs/sites.md, "Its
-// tables"), and no table links into the platform's.
+// name carries Somefreq's, so a platform update can never clash with it (Sitefreq's
+// docs/sites.md, "Its tables"), and no table links into the platform's.
 import {
 	index,
 	integer,

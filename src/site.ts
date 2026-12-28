@@ -1,5 +1,5 @@
-// Somefreq's settings for the platform (docs/sites.md, "Its settings"): only what the site is, with
-// nothing started, so its pages can be drawn wherever the platform draws them.
+// Somefreq's settings for the platform (Sitefreq's docs/sites.md, "Its settings"): only what the
+// site is, with nothing started, so its pages can be drawn wherever the platform draws them.
 import type { SiteSettings } from '@sitefreq/client'
 import SomefreqFooter from './components/SomefreqFooter.vue'
 import SomefreqNav from './components/SomefreqNav.vue'

@@ -1,0 +1,22 @@
+# pnpm's settings for this repo (https://pnpm.io/settings); one package, so no `packages`. pnpm
+# writes to this file itself (minimumReleaseAgeExclude, for a release under a day old), in its own
+# style, so Prettier leaves it alone.
+#
+# allowBuilds: the dependencies whose install scripts may run (esbuild's and workerd's binaries,
+# vue-demi's Vue version); pnpm stops the install at any other.
+# saveExact: `pnpm add` writes an exact version, no range, so a dependency changes only when
+# package.json does.
+allowBuilds:
+  esbuild: true
+  vue-demi: true
+  workerd: true
+
+minimumReleaseAgeExclude:
+  - '@sitefreq/api@0.3.0'
+  - '@sitefreq/client@0.3.0'
+  - '@sitefreq/design-system@0.2.0'
+  - '@sitefreq/eslint-config@0.3.0'
+  - '@sitefreq/shared@0.3.0'
+  - '@sitefreq/tsconfig@0.3.0'
+
+saveExact: true

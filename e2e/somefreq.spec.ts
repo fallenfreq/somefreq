@@ -142,7 +142,8 @@ test("Somefreq's addresses", async ({ page }) => {
 })
 
 // Somefreq's Worker has a route (somefreq.com), and wrangler dev would give the server the route's
-// address in place of the one the browser used (T-205): the provider then refuses the way back.
+// address in place of the one the browser used (Sitefreq's T-205): the provider then refuses the
+// way back.
 test('signing in comes back to the address the page used', async ({ page, baseURL }) => {
 	const toProvider = await page.request.get('/auth/login?returnTo=/', { maxRedirects: 0 })
 	expect(toProvider.status()).toBe(302)
@@ -330,10 +331,10 @@ test('the map suggests places under its search, over everything, and goes to the
 	await expect(search).toHaveValue('')
 })
 
-// Every page's security policy (T-279): scripts by the answer's nonce only, with the map's extras for
-// pages loaded signed in. Each page of Somefreq, its published ones (its sitemap's) among them, opened
-// signed out and signed in, breaks none of it. Signed in here is the session cookie the server reads
-// for the policy, and the page told it's signed in.
+// Every page's security policy (Sitefreq's T-279): scripts by the answer's nonce only, with the
+// map's extras for pages loaded signed in. Each page of Somefreq, its published ones (its sitemap's)
+// among them, opened signed out and signed in, breaks none of it. Signed in here is the session
+// cookie the server reads for the policy, and the page told it's signed in.
 test('no page breaks its security policy, signed in or out', async ({ page, context, baseURL }) => {
 	test.setTimeout(120_000)
 	if (baseURL === undefined)

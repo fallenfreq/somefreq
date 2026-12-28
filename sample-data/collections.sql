@@ -1,5 +1,5 @@
 -- Sample collections and pages for trying the site locally. Safe to run again.
--- From somefreq/: pnpm exec wrangler d1 execute DB --local --file sample-data/collections.sql
+-- Load it: pnpm exec wrangler d1 execute DB --local --file sample-data/collections.sql
 -- Pages marked unpublished (published = 0) only show for admins.
 
 INSERT OR IGNORE INTO site_tags (name, slug, published, created_at, updated_at) VALUES

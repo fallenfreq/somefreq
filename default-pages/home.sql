@@ -1,4 +1,4 @@
--- Default page: the home page (slug "home"). Only adds it if missing. From somefreq/:
+-- Default page: the home page (slug "home"). Only adds it if missing:
 --   live:  pnpm exec wrangler d1 execute DB --remote --file default-pages/home.sql
 --   local: pnpm exec wrangler d1 execute DB --local --file default-pages/home.sql
 -- Stopgap until default pages get a migration system.

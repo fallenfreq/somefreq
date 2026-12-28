@@ -1,3 +1,15 @@
+node_modules
+dist
+# The browser checks' build (wrangler.toml's [env.checks]).
+dist-checks
+# Development's settings and secrets, in every file wrangler reads them from (.dev.vars.example
+# says what goes in them).
+.dev.vars*
+!.dev.vars.example
+.env*
 .wrangler
 # Made by the migrate commands from the platform's migrations and migrations/.
 gathered
+# Playwright's output.
+test-results
+playwright-report

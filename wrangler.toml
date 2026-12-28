@@ -1,4 +1,4 @@
-# Somefreq's Worker: its server and its built pages (docs/hosting.md). The format:
+# Somefreq's Worker: its server and its built pages (README.md, "Hosting"). The format:
 # https://developers.cloudflare.com/workers/wrangler/configuration/
 
 name = "somefreq"
@@ -19,13 +19,15 @@ routes = [
 
 # The built site, served before the server is asked. No SPA setting: an address no file matches
 # reaches the server, which answers with the app's page. `/` reaches it too, though its page is a
-# file, as the server answers every page (docs/sites.md, "Its server"); `/index.html` is sent to `/`
-# by Cloudflare's own html_handling.
+# file, as the server answers every page (Sitefreq's docs/sites.md, "Its server"); `/index.html` is
+# sent to `/` by Cloudflare's own html_handling.
 [assets]
 directory = "./dist"
 binding = "ASSETS"
 run_worker_first = ["/"]
 
+# The dev server's port, which `dev:vite` reads to reach it. Wrangler takes `[dev]` only here, not
+# in an environment; the checks' server names its own, 8792 (`start`).
 [dev]
 port = 8788
 
@@ -38,18 +40,50 @@ binding = "DB" # The platform's server reads the database as env.DB
 database_name = "somefreq"
 database_id = "77afa984-126b-48a1-b916-d26b9bc4c4e0"
 # The platform's migrations and Somefreq's own, gathered by the migrate commands
-# (docs/database.md, "Migrations"). drizzle-kit writes each as a folder (wrangler 4.98 and later
-# read it); wrangler records each by its path under gathered/.
+# (Sitefreq's docs/database.md, "Migrations"). drizzle-kit writes each as a folder (wrangler 4.98
+# and later read it); wrangler records each by its path under gathered/.
 migrations_dir = "gathered"
 migrations_pattern = "gathered/**/migration.sql"
 
-# What each one is, and where the secrets are: docs/hosting.md, "Settings".
+# What each one is, and where the secrets are: README.md, "Settings".
 [vars]
 # Mail, unused yet.
 SMTP_OUT_SERVER = "smtppro.zoho.eu"
 SMTP_OUT_PORT_TLS = "587"
-# Signing in (docs/auth.md, "Settings").
+# Signing in (Sitefreq's docs/auth.md, "Settings").
 OIDC_ISSUER = "https://somefreq-instance-45dyjl.zitadel.cloud"
 OIDC_CLIENT_ID = "393641495095256560"
 APP_ORIGINS = "https://somefreq.com"
 ZITADEL_PROJECT_ID = "282310388651981429"
+
+# The browser checks' server (`start`, playwright.config.ts), never deployed: a database and build
+# of its own, so a run never replaces the dev server's design. Wrangler doesn't carry an
+# environment's bindings or variables over from the top, so each is written out. Its secrets come
+# from .dev.vars, which wrangler reads when there's no .dev.vars.checks.
+[env.checks]
+# No address of its own, so even a deploy of it could never take somefreq.com.
+routes = []
+workers_dev = false
+
+[env.checks.assets]
+directory = "./dist-checks"
+binding = "ASSETS"
+run_worker_first = ["/"]
+
+[[env.checks.d1_databases]]
+binding = "DB"
+database_name = "somefreq-checks"
+# Local only: no database on Cloudflare has this id.
+database_id = "318217b5-0cfd-48b3-8d03-ef4a5c186d5e"
+migrations_dir = "gathered"
+migrations_pattern = "gathered/**/migration.sql"
+
+# Its address, and signing in through the dev project's Web app ("Zitadel" in README.md).
+[env.checks.vars]
+SMTP_OUT_SERVER = "smtppro.zoho.eu"
+SMTP_OUT_PORT_TLS = "587"
+APP_ORIGINS = "http://localhost:8792"
+DEV_INSECURE_COOKIES = "true"
+OIDC_ISSUER = "https://somefreq-instance-45dyjl.zitadel.cloud"
+OIDC_CLIENT_ID = "393640438516458992"
+ZITADEL_PROJECT_ID = "282874707106082920"
