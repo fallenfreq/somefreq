@@ -12,11 +12,11 @@ allowBuilds:
   workerd: true
 
 minimumReleaseAgeExclude:
-  - '@sitefreq/api@0.3.0'
-  - '@sitefreq/client@0.3.0'
-  - '@sitefreq/design-system@0.2.0'
-  - '@sitefreq/eslint-config@0.3.0'
-  - '@sitefreq/shared@0.3.0'
-  - '@sitefreq/tsconfig@0.3.0'
+  - '@sitefreq/api@0.3.1'
+  - '@sitefreq/client@0.3.1'
+  - '@sitefreq/design-system@0.2.1'
+  - '@sitefreq/eslint-config@0.3.1'
+  - '@sitefreq/shared@0.3.1'
+  - '@sitefreq/tsconfig@0.3.1'
 
 saveExact: true

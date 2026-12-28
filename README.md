@@ -91,8 +91,8 @@ commands here run as `pnpm exec wrangler …`.
 - **Somefreq is one Worker**, `somefreq`, its settings in `wrangler.toml`: its server
   (`server/index.ts`, the platform's server with Somefreq's settings) and its built pages
   (`dist/`).
-- **From `wrangler.toml`:** the D1 binding, the variables and the runtime (compatibility date and
-  flags). Secrets are kept in Cloudflare ("Settings").
+- **From `wrangler.toml`:** the D1 and KV bindings, the variables and the runtime (compatibility
+  date and flags). Secrets are kept in Cloudflare ("Settings").
 - **Logs:** `pnpm logging` follows the Worker's (`wrangler tail`). Workers Logs keeps them in the
   dashboard (Workers → somefreq → Observability), each request with its CPU time
   (`$workers.cpuTimeMs`). The account is on the free plan: 10 ms of CPU a request; waiting on D1
@@ -119,6 +119,12 @@ and Sitefreq's [database doc, "How we use it", "Migrations"](https://github.com/
 back to an earlier moment.
 
 Restoring it, and the design's version after a restore: Sitefreq's [hosting doc, "D1"](https://github.com/fallenfreq/sitefreq/blob/main/docs/hosting.md#d1).
+
+### Pictures
+
+The pictures people add are kept in Workers KV, in the namespace `somefreq-pictures`, bound as
+`PICTURES`; its id is in `wrangler.toml`. The free plan's room, and what a restore of D1 does to them:
+Sitefreq's [hosting doc, "Pictures"](https://github.com/fallenfreq/sitefreq/blob/main/docs/hosting.md#pictures).
 
 ### Settings
 
@@ -162,7 +168,8 @@ both and overrides the variables.
 
 ### Setting it up again
 
-1. A D1 database (`wrangler d1 create`); its name and id go in `wrangler.toml`.
+1. A D1 database (`wrangler d1 create`) and a KV namespace for pictures (`wrangler kv namespace create`);
+   the database's name and id, and the namespace's id, go in `wrangler.toml`.
 2. Zitadel ("Zitadel", and Sitefreq's [auth doc, "Zitadel"](https://github.com/fallenfreq/sitefreq/blob/main/docs/auth.md#zitadel-the-current-provider)); its ids and the site's address go
    in `wrangler.toml`'s `[vars]`.
 3. The Worker: `pnpm exec wrangler deploy --env=""` makes it; then in its Settings → Builds, connect the

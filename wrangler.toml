@@ -45,6 +45,11 @@ database_id = "77afa984-126b-48a1-b916-d26b9bc4c4e0"
 migrations_dir = "gathered"
 migrations_pattern = "gathered/**/migration.sql"
 
+# Where the pictures people add are kept (Sitefreq's docs/hosting.md, "Pictures").
+[[kv_namespaces]]
+binding = "PICTURES"
+id = "7e1adf38bc7a4c5c94e69834c6d29040"
+
 # What each one is, and where the secrets are: README.md, "Settings".
 [vars]
 # Mail, unused yet.
@@ -77,6 +82,10 @@ database_name = "somefreq-checks"
 database_id = "318217b5-0cfd-48b3-8d03-ef4a5c186d5e"
 migrations_dir = "gathered"
 migrations_pattern = "gathered/**/migration.sql"
+
+# Local only: it has no id, as wrangler makes one on this machine.
+[[env.checks.kv_namespaces]]
+binding = "PICTURES"
 
 # Its address, and signing in through the dev project's Web app ("Zitadel" in README.md).
 [env.checks.vars]
