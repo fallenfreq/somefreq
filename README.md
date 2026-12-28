@@ -3,8 +3,8 @@
 My personal website, somefreq.com: a site built on Sitefreq
 ([fallenfreq/sitefreq](https://github.com/fallenfreq/sitefreq)), which it installs from npm as
 any site does. This repo holds what's Somefreq's own: its start, menu, footer and pages (the map
-demo among them). How a site is built, and what it can use: Sitefreq's `docs/sites.md` and
-`docs/site-reference.md`.
+demo among them). How a site is built, and what it can use: Sitefreq's
+[sites doc](https://github.com/fallenfreq/sitefreq/blob/main/docs/sites.md) and [site reference](https://github.com/fallenfreq/sitefreq/blob/main/docs/site-reference.md).
 
 ## Setting it up
 
@@ -15,10 +15,12 @@ demo among them). How a site is built, and what it can use: Sitefreq's `docs/sit
    but signing in and the signed-in API fail. What each one is: "Settings".
 4. Signing in goes through the Zitadel dev project ("Zitadel").
 5. The local database: `pnpm migrate:push:local` creates it and applies the migrations (the
-   platform's and Somefreq's), `pnpm seed:local` puts in the design (themes, rules), and
-   `pnpm seed:site:local` the collections Somefreq's menu links to. Without the seed the site has
-   no styles.
-6. `pnpm dev`, then http://localhost:8788.
+   platform's and Somefreq's), and `pnpm seed:site:local` adds the collections Somefreq's menu
+   links to.
+6. `pnpm dev`, then open http://localhost:8788 and sign in as an admin: that sets up the design
+   (Sitefreq's [themes doc, "A new site's design"](https://github.com/fallenfreq/sitefreq/blob/main/docs/themes.md#a-new-sites-design)). Until then
+   the pages show unstyled. Somefreq's own theme, Lilac (`themes/lilac.json`), is added on the
+   themes page.
 
 ## Developing
 
@@ -28,10 +30,11 @@ Somefreq's Worker (`wrangler dev`), which reloads when it's rebuilt. For hot rel
 `/styles` to 8788.
 
 The stylesheet is stored in the database, not built for each request. Each build of the site has
-its own stamp, so after a new build (a new release taken among them) the next page you open signed
+its own stamp, so after a new build (updating Sitefreq among them) the next page you open signed
 in as an admin rebuilds and stores it.
 
-The platform's own work is tried in Sitefreq's repo, on its test-site; Somefreq takes releases.
+Changes to Sitefreq itself are tried in Sitefreq's repo, on its test-site; Somefreq installs only
+its published versions.
 
 ## Checks
 
@@ -80,7 +83,7 @@ missing: `default-pages/home.sql`, the same way (`--remote` for live).
 ## Hosting
 
 What runs the site in Cloudflare. How any site's Worker, database and settings work is Sitefreq's
-`docs/hosting.md`; here, Somefreq's own. Wrangler is Somefreq's devDependency, so the `wrangler`
+[hosting doc](https://github.com/fallenfreq/sitefreq/blob/main/docs/hosting.md); here, Somefreq's own. Wrangler is Somefreq's devDependency, so the `wrangler`
 commands here run as `pnpm exec wrangler …`.
 
 ### The Worker
@@ -106,13 +109,13 @@ commands here run as `pnpm exec wrangler …`.
 - **The route and dev:** `wrangler dev` gives the server the route's address (somefreq.com) in
   place of the one the browser used, unless told `--infer-origin-from-routes=false`, which the
   `dev` and `start` commands pass. Without it, signing in on the dev server comes back to somefreq.com, which
-  the provider refuses (Sitefreq's T-205).
+  the provider refuses (Sitefreq's [T-205](https://github.com/fallenfreq/sitefreq/blob/main/tickets/T-205-signing-in-on-the-dev-server-goes-to-somefreq-com.md)).
 
 ### D1
 
 `somefreq`, bound as `DB`; its id (`77afa984-126b-48a1-b916-d26b9bc4c4e0`) is in `wrangler.toml`.
 Every deployment shares it. Its migrations and how they're applied: "Applying a migration on live",
-and Sitefreq's `docs/database.md`, "Migrations". Time Travel (`wrangler d1 time-travel`) puts it
+and Sitefreq's [database doc, "How we use it", "Migrations"](https://github.com/fallenfreq/sitefreq/blob/main/docs/database.md#how-we-use-it). Time Travel (`wrangler d1 time-travel`) puts it
 back to an earlier moment.
 
 Restoring it, and the design's version after a restore: Sitefreq's [hosting doc, "D1"](https://github.com/fallenfreq/sitefreq/blob/main/docs/hosting.md#d1).
@@ -123,12 +126,12 @@ Variables are `wrangler.toml`'s `[vars]`. Secrets are set in the dashboard or wi
 `wrangler secret put NAME`. For development, `.dev.vars` (copied from `.dev.vars.example`) holds
 both and overrides the variables.
 
-| Setting                                                                                  | What it is                                                                                            |
-| ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `OIDC_*`, `APP_ORIGINS`, `SESSION_SECRET*`, `ZITADEL_PROJECT_ID`, `DEV_INSECURE_COOKIES` | Signing in: Sitefreq's `docs/auth.md`, "Settings"; Somefreq's ids in "Zitadel"                        |
-| `ZITADEL_CLIENT_ID`, `ZITADEL_CLIENT_SECRET`, `ZITADEL_INTROSPECTION_ENDPOINT`           | The old sign-in's, unused: "Zitadel"                                                                  |
-| `GOOGLE_MAPS_API_KEY` (secret)                                                           | Somefreq's map's key, given to signed-in users. Without it only the map stops, saying it isn't set up |
-| `SMTP_OUT_SERVER`, `SMTP_OUT_PORT_TLS`, `SMTP_PASSWORD` (secret)                         | Mail through Zoho, for when the app sends email; nothing reads them yet                               |
+| Setting                                                                                  | What it is                                                                                                                                         |
+| ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `OIDC_*`, `APP_ORIGINS`, `SESSION_SECRET*`, `ZITADEL_PROJECT_ID`, `DEV_INSECURE_COOKIES` | Signing in: Sitefreq's [auth doc, "Settings"](https://github.com/fallenfreq/sitefreq/blob/main/docs/auth.md#settings); Somefreq's ids in "Zitadel" |
+| `ZITADEL_CLIENT_ID`, `ZITADEL_CLIENT_SECRET`, `ZITADEL_INTROSPECTION_ENDPOINT`           | The old sign-in's, unused: "Zitadel"                                                                                                               |
+| `GOOGLE_MAPS_API_KEY` (secret)                                                           | Somefreq's map's key, given to signed-in users. Without it only the map stops, saying it isn't set up                                              |
+| `SMTP_OUT_SERVER`, `SMTP_OUT_PORT_TLS`, `SMTP_PASSWORD` (secret)                         | Mail through Zoho, for when the app sends email; nothing reads them yet                                                                            |
 
 ### Zitadel
 
@@ -145,7 +148,7 @@ both and overrides the variables.
 - The instance's token lifetimes (its OIDC settings): access and ID tokens 12 hours, refresh
   tokens 30 days in all and 30 days idle, as long as a session.
 - Sitefreq's test-site dev server signs in through the dev project too (Sitefreq's
-  `docs/auth.md`, "Zitadel").
+  [auth doc, "Zitadel"](https://github.com/fallenfreq/sitefreq/blob/main/docs/auth.md#zitadel-the-current-provider)).
 - The old sign-in's, unused, kept so an older version of the app can still run (delete them once
   none will):
     - A User Agent app per project, which the browser signed in with (`@zitadel/vue`): prod
@@ -160,7 +163,7 @@ both and overrides the variables.
 ### Setting it up again
 
 1. A D1 database (`wrangler d1 create`); its name and id go in `wrangler.toml`.
-2. Zitadel ("Zitadel", and Sitefreq's `docs/auth.md`, "Zitadel"); its ids and the site's address go
+2. Zitadel ("Zitadel", and Sitefreq's [auth doc, "Zitadel"](https://github.com/fallenfreq/sitefreq/blob/main/docs/auth.md#zitadel-the-current-provider)); its ids and the site's address go
    in `wrangler.toml`'s `[vars]`.
 3. The Worker: `pnpm exec wrangler deploy --env=""` makes it; then in its Settings → Builds, connect the
    GitHub repository with the settings in "The Worker". The domain comes from `routes`.
@@ -169,7 +172,7 @@ both and overrides the variables.
    `pnpm seed:site:live`, then
    `pnpm exec wrangler d1 execute DB --remote --file default-pages/home.sql`.
 6. The design: open the site and sign in as an admin, which sets it up (Sitefreq's
-   `docs/themes.md`, "A new site's design"). Until then its pages show unstyled.
+   [themes doc, "A new site's design"](https://github.com/fallenfreq/sitefreq/blob/main/docs/themes.md#a-new-sites-design)). Until then its pages show unstyled.
 
 ## Applying a migration on live
 
@@ -179,7 +182,7 @@ from this repo's root, with the owner's go-ahead for each one that writes to liv
 database is `somefreq` (for its Time Travel bookmark).
 
 **A change to Somefreq's own tables** (`server/schemas`): `pnpm migrate`, then read the SQL against
-Sitefreq's `docs/database.md`, "Migrations", and finish it by hand where that says to. When it
+Sitefreq's [database doc, "How we use it", "Migrations"](https://github.com/fallenfreq/sitefreq/blob/main/docs/database.md#how-we-use-it), and finish it by hand where that says to. When it
 rebuilds a table or moves rows, try it on a copy first: copy `.wrangler/state/v3/d1` to
 `<copy>/v3/d1` in a scratch folder; `pnpm migrate:list:local --persist-to <copy>` (it gathers
 first) must show only the new migration (a wrong path makes an empty database and lists them all).
@@ -187,24 +190,21 @@ Apply it there (`pnpm exec wrangler d1 migrations apply DB --local --persist-to 
 already) and check every row it should keep is kept. Then `pnpm migrate:push:local`, its checks locally (as
 that doc's last step), and live by those steps.
 
-## Taking a new platform release
+## Updating Sitefreq
 
-1. Raise every `@sitefreq/*` version in `package.json` to the release's, exactly (no range), and
-   `pnpm install`. A release under a day old is installed all the same: pnpm adds it to
-   `minimumReleaseAgeExclude` in `pnpm-workspace.yaml` itself (the older version's lines can go).
-2. The checks: `pnpm type-check`, `pnpm lint`, `pnpm test`, `pnpm build`, and `pnpm test:ui`.
-3. Commit, push to a branch, and wait for GitHub's checks on it.
-4. If the release has migrations: "Applying a migration on live", ordered with the push as its
-   steps say (one the new code relies on goes first).
-5. Push the same commit to `main`, which deploys. Watch the deploy reach live.
-6. An admin opens /admin/themes straight after the deploy: the stored stylesheet is rebuilt for
-   the new release, and a newer Root or Dark it brings is taken there (Sitefreq's
-   `docs/themes.md`, "Managing a site's themes"), not by `seed:live`.
+The steps: Sitefreq's [sites doc, "Updating Sitefreq"](https://github.com/fallenfreq/sitefreq/blob/main/docs/sites.md#updating-sitefreq). Somefreq's
+part of them:
+
+- **The checks:** `pnpm type-check`, `pnpm lint`, `pnpm test`, `pnpm build` and `pnpm test:ui`.
+- **The deploy:** commit, push to a branch and wait for GitHub's checks, then push the same commit
+  to `main`, which deploys; watch it reach live. A change to the database goes on live as
+  "Applying a migration on live" says, before or after that push as its steps say.
+- **The themes page** is /admin/themes. A newer Root or Dark is taken there, not by `seed:live`.
 
 ## Decisions
 
 - **The map demo stays**, so its router keeps to the same standard as the platform's
-  (Sitefreq's `docs/database.md`, "How we use it"). It's Somefreq's (`server/map`), not the
+  (Sitefreq's [database doc, "How we use it"](https://github.com/fallenfreq/sitefreq/blob/main/docs/database.md#how-we-use-it)). It's Somefreq's (`server/map`), not the
   platform's.
 - **Live's map data may go.** The owner doesn't need the map demo's rows
   (`map_markers`, `tags`, `marker_tags`) kept, so a migration or clean-up of those tables needn't
