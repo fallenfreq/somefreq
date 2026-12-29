@@ -3,10 +3,8 @@
 import type { SiteSettings } from '@sitefreq/client'
 import SomefreqFooter from './components/SomefreqFooter.vue'
 import SomefreqNav from './components/SomefreqNav.vue'
-import { siteTitle } from './siteTitle'
 
 export const site: SiteSettings = {
-	title: siteTitle,
 	navigation: SomefreqNav,
 	footer: SomefreqFooter,
 	routes: [
