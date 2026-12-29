@@ -1,9 +1,12 @@
 # pnpm's settings for this repo (https://pnpm.io/settings); one package, so no `packages`. pnpm
-# writes to this file itself (minimumReleaseAgeExclude, for a release under a day old), in its own
-# style, so Prettier leaves it alone.
+# writes to this file itself (minimumReleaseAgeExclude, below), in its own style, so Prettier
+# leaves it alone.
 #
 # allowBuilds: the dependencies whose install scripts may run (esbuild's and workerd's binaries,
 # vue-demi's Vue version); pnpm stops the install at any other.
+# minimumReleaseAgeExclude: pnpm holds back a release under a day old; Sitefreq's are exempt, or
+# Renovate's staging branch fails its install (Sitefreq's docs/sites.md, "A staging copy"). pnpm
+# adds any other young release here itself when it installs one.
 # saveExact: `pnpm add` writes an exact version, no range, so a dependency changes only when
 # package.json does.
 allowBuilds:
@@ -12,11 +15,6 @@ allowBuilds:
   workerd: true
 
 minimumReleaseAgeExclude:
-  - '@sitefreq/api@0.3.1'
-  - '@sitefreq/client@0.3.1'
-  - '@sitefreq/design-system@0.2.1'
-  - '@sitefreq/eslint-config@0.3.1'
-  - '@sitefreq/shared@0.3.1'
-  - '@sitefreq/tsconfig@0.3.1'
+  - '@sitefreq/*'
 
 saveExact: true
