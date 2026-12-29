@@ -69,7 +69,7 @@ ZITADEL_PROJECT_ID = "282310388651981429"
 
 # Staging: the `rc` branch's preview (README.md, "Staging"), with a database and pictures storage
 # of its own, filled from a copy of live, so a pre-release never touches live's. A preview takes
-# none of the settings above, so each is written out; its secrets are the previews' own
+# none of the bindings or variables above, so each is written out; its secrets are the previews' own
 # (`wrangler preview base-config secret put`). Signing in through the dev project's Web app.
 [[previews.d1_databases]]
 binding = "DB"

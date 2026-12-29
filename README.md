@@ -134,13 +134,13 @@ Sitefreq's [hosting doc, "Pictures"](https://github.com/fallenfreq/sitefreq/blob
 ### Staging
 
 A pre-release of Sitefreq is tried here before it goes on somefreq.com: the `rc` branch's preview,
-at `https://rc-somefreq.somefreq.workers.dev` (Worker Previews; Sitefreq's T-313). Cloudflare marks
+at `https://rc-somefreq.somefreq.workers.dev`, set up as Sitefreq's [hosting doc, "Staging"](https://github.com/fallenfreq/sitefreq/blob/main/docs/hosting.md#staging) says. Cloudflare marks
 it for search engines to leave out.
 
 - **Trying one:** make `rc` from `main`, install the pre-release's exact version there ("Updating
   Sitefreq"), `pnpm migrate:push:staging`, then push `rc`, which Cloudflare builds. Once the real
   release is out, it's installed on `main` as any update is.
-- **Its settings:** `wrangler.toml`'s `previews` block, as a preview takes none of production's:
+- **Its settings:** `wrangler.toml`'s `previews` block, as a preview takes none of production's bindings or variables:
   its own D1, `somefreq-staging`, and pictures storage, `somefreq-staging-pictures`; signing in
   through the dev project's Web app ("Zitadel"). Wrangler's migrations command doesn't read the
   `previews` block, so the staging migrate commands name the database in a config of their own,
@@ -150,7 +150,7 @@ it for search engines to leave out.
   `pnpm exec wrangler preview base-config secret put <name>`: `OIDC_CLIENT_SECRET` (the dev Web
   app's), `SESSION_SECRET` and `GOOGLE_MAPS_API_KEY`. One set later reaches only new previews; for
   `rc`'s, `pnpm exec wrangler preview secret put <name> --name rc`.
-- **Its data:** a copy of live's, taken by hand (Sitefreq's T-313), the sign-in sessions left out,
+- **Its data:** a copy of live's, taken by hand (how: Sitefreq's [T-313](https://github.com/fallenfreq/sitefreq/blob/main/tickets/T-313-try-a-pre-release-on-a-staging-copy.md)), the sign-in sessions left out,
   so a pre-release meets real pages and its migrations never touch live's.
 - **Only `rc`:** Cloudflare builds a preview for every branch but `main`, with no way to choose
   which, and every preview would share staging's data. So the preview command, in the Worker's
