@@ -131,7 +131,7 @@ test("Somefreq's addresses", async ({ page }) => {
 	await expect(page).toHaveURL(/\/c\/software-development$/)
 	await page.goto('/demo/editor')
 	await expect(page).toHaveURL(/\/editor\?seed=true$/)
-	await expect(page.locator('.tiptap')).toBeVisible()
+	await expect(page.getByRole('textbox', { name: 'Page content' })).toBeVisible()
 	// The map needs sign-in: signed out, it's off to sign in, coming back to the map.
 	const toSignIn = page.waitForRequest((request) => request.url().includes('/auth/login'))
 	await page.goto('/demo/map')
