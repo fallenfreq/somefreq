@@ -75,7 +75,7 @@ branch.
 | `pnpm seed:live`            | The same for production D1: says what it replaces and asks first                                    |
 | `pnpm themes:check:local`   | Check what the theme tables store in local D1 (`sitefreq-check-themes`); only reads                 |
 | `pnpm themes:check:live`    | The same for production D1                                                                          |
-| `pnpm seed:site:local`      | Add Somefreq's own seed (`seed.sql`, its menu's collections) to local D1 where missing              |
+| `pnpm seed:site:local`      | Add Somefreq's own seed (`seed.sql`: title, menu, its collections) to local D1 where missing        |
 | `pnpm seed:site:live`       | The same for production D1                                                                          |
 | `pnpm logging`              | Follow the live Worker's logs (`wrangler tail`)                                                     |
 

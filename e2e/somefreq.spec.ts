@@ -26,18 +26,15 @@ const signedIn = (page: Page, answers: Record<string, unknown> = {}) =>
 
 const nav = (page: Page) => page.getByRole('navigation', { name: 'Main' })
 
-test("the menu's links and groups, with the map only when signed in", async ({ page }) => {
-	for (const signIn of [false, true]) {
-		if (signIn) await signedIn(page)
-		await page.goto('/')
-		await expect(nav(page).getByRole('link', { name: 'Contact', exact: true })).toBeVisible()
-		await nav(page).getByRole('button', { name: 'Portfolio' }).click()
-		await expect(nav(page).getByRole('link', { name: 'Branding' })).toBeVisible()
-		await expect(nav(page).getByRole('link', { name: 'Software Development' })).toBeVisible()
-		await nav(page).getByRole('button', { name: 'Demo' }).click()
-		await expect(nav(page).getByRole('link', { name: 'Editor' })).toBeVisible()
-		await expect(nav(page).getByRole('link', { name: 'Map' })).toHaveCount(signIn ? 1 : 0)
-	}
+test("the menu's links and groups", async ({ page }) => {
+	await page.goto('/')
+	await expect(nav(page).getByRole('link', { name: 'Contact', exact: true })).toBeVisible()
+	await nav(page).getByRole('button', { name: 'Portfolio' }).click()
+	await expect(nav(page).getByRole('link', { name: 'Branding' })).toBeVisible()
+	await expect(nav(page).getByRole('link', { name: 'Software Development' })).toBeVisible()
+	await nav(page).getByRole('button', { name: 'Demo' }).click()
+	await expect(nav(page).getByRole('link', { name: 'Editor' })).toBeVisible()
+	await expect(nav(page).getByRole('link', { name: 'Map' })).toBeVisible()
 })
 
 test('on a phone, the menu is behind the Menu button', async ({ page }) => {
