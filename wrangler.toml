@@ -17,10 +17,10 @@ routes = [
   { pattern = "somefreq.com", custom_domain = true }
 ]
 
-# A branch's preview, at <branch>-somefreq.somefreq.workers.dev, where a pre-release is tried
-# before it goes on somefreq.com (README.md, "Staging"). It turns on each version's own address too,
-# which runs on live's data but can't sign anyone in, so shows only what somefreq.com shows anyone.
-# Cloudflare marks these addresses for search engines to leave out.
+# Staging's preview, at staging-somefreq.somefreq.workers.dev, where a new Sitefreq version is
+# tried before it goes on somefreq.com (README.md, "Staging"). It turns on each version's own
+# address too, which runs on live's data but can't sign anyone in, so shows only what somefreq.com
+# shows anyone. Cloudflare marks these addresses for search engines to leave out.
 preview_urls = true
 
 # The built site, served before the server is asked. No SPA setting: an address no file matches
@@ -67,7 +67,7 @@ OIDC_CLIENT_ID = "393641495095256560"
 APP_ORIGINS = "https://somefreq.com"
 ZITADEL_PROJECT_ID = "282310388651981429"
 
-# Staging: the `rc` branch's preview (README.md, "Staging"), with a database and pictures storage
+# Staging: the preview named `staging` (README.md, "Staging"), with a database and pictures storage
 # of its own, filled from a copy of live, so a pre-release never touches live's. A preview takes
 # none of the bindings or variables above, so each is written out; its secrets are the previews' own
 # (`wrangler preview base-config secret put`). Signing in through the dev project's Web app.
@@ -85,7 +85,7 @@ id = "9d216e1294314e5085dc8afb9f96514e"
 [previews.vars]
 SMTP_OUT_SERVER = "smtppro.zoho.eu"
 SMTP_OUT_PORT_TLS = "587"
-APP_ORIGINS = "https://rc-somefreq.somefreq.workers.dev"
+APP_ORIGINS = "https://staging-somefreq.somefreq.workers.dev"
 OIDC_ISSUER = "https://somefreq-instance-45dyjl.zitadel.cloud"
 OIDC_CLIENT_ID = "393640438516458992"
 ZITADEL_PROJECT_ID = "282874707106082920"

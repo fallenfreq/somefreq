@@ -1,0 +1,12 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["github>fallenfreq/sitefreq//renovate/site"],
+	"dependencyDashboard": { "enabled": true },
+	"packageRules": [
+		{
+			"description": "Only Sitefreq's packages, for staging (README.md, \"Staging\"); every other update is made by hand.",
+			"matchPackageNames": ["!@sitefreq/*"],
+			"enabled": false
+		}
+	]
+}

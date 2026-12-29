@@ -70,6 +70,7 @@ branch.
 | `pnpm migrate:push:live`    | Gather, then apply them to production D1                                                            |
 | `pnpm migrate:list:staging` | The same list for staging's D1 ("Staging")                                                          |
 | `pnpm migrate:push:staging` | Gather, then apply them to staging's D1                                                             |
+| `pnpm cloudflare:preview`   | Cloudflare's preview command: staging's migrations and preview, on `renovate/sitefreq` only         |
 | `pnpm seed:local`           | Replace local D1's design with the platform's seed, and store the stylesheet built from it          |
 | `pnpm seed:live`            | The same for production D1: says what it replaces and asks first                                    |
 | `pnpm themes:check:local`   | Check what the theme tables store in local D1 (`sitefreq-check-themes`); only reads                 |
@@ -133,30 +134,35 @@ Sitefreq's [hosting doc, "Pictures"](https://github.com/fallenfreq/sitefreq/blob
 
 ### Staging
 
-A pre-release of Sitefreq is tried here before it goes on somefreq.com: the `rc` branch's preview,
-at `https://rc-somefreq.somefreq.workers.dev`, set up as Sitefreq's [hosting doc, "Staging"](https://github.com/fallenfreq/sitefreq/blob/main/docs/hosting.md#staging) says. Cloudflare marks
-it for search engines to leave out.
+Each new Sitefreq version, pre-release or real, is tried here before it goes on somefreq.com, at
+`https://staging-somefreq.somefreq.workers.dev`. How it works for any site: Sitefreq's
+[sites doc, "A staging copy"](https://github.com/fallenfreq/sitefreq/blob/main/docs/sites.md#a-staging-copy) and [hosting doc, "Staging"](https://github.com/fallenfreq/sitefreq/blob/main/docs/hosting.md#staging). Cloudflare marks it for
+search engines to leave out.
 
-- **Trying one:** make `rc` from `main`, install the pre-release's exact version there ("Updating
-  Sitefreq"), `pnpm migrate:push:staging`, then push `rc`, which Cloudflare builds. Once the real
-  release is out, it's installed on `main` as any update is.
-- **Its settings:** `wrangler.toml`'s `previews` block, as a preview takes none of production's bindings or variables:
-  its own D1, `somefreq-staging`, and pictures storage, `somefreq-staging-pictures`; signing in
-  through the dev project's Web app ("Zitadel"). Wrangler's migrations command doesn't read the
-  `previews` block, so the staging migrate commands name the database in a config of their own,
-  `wrangler.preview-migrations.toml`; the pictures storage is reached by its id
-  (`--namespace-id`).
+- **Kept by Renovate:** its app keeps the branch `renovate/sitefreq` at `main` plus the newest
+  Sitefreq (`renovate.json`, which extends Sitefreq's preset and leaves every other package alone).
+  Its dependency dashboard is an issue in the repo, with a box to run it now.
+- **Built by Cloudflare:** the preview command in the Worker's build settings (Previews Base) is
+  `pnpm cloudflare:preview`. On `renovate/sitefreq` that applies staging's migrations
+  (`pnpm migrate:push:staging`) and puts the preview named `staging` up; on any other branch it does
+  nothing. The build's key has D1 Edit for the migrations.
+- **Going live:** once the branch holds a real release, it goes live as "Updating Sitefreq" says.
+  "Ready for live", a job of the checks that `main` requires, fails while a Sitefreq package is a
+  pre-release.
+- **Its settings:** `wrangler.toml`'s `previews` block, as a preview takes none of production's
+  bindings or variables: its own D1, `somefreq-staging`, and pictures storage,
+  `somefreq-staging-pictures`; signing in through the dev project's Web app ("Zitadel"). Wrangler's
+  migrations command doesn't read the `previews` block, so the staging migrate commands name the
+  database in a config of their own, `wrangler.preview-migrations.toml`; the pictures storage is
+  reached by its id (`--namespace-id`).
 - **Its secrets** are the previews' own, set once with
   `pnpm exec wrangler preview base-config secret put <name>`: `OIDC_CLIENT_SECRET` (the dev Web
   app's), `SESSION_SECRET` and `GOOGLE_MAPS_API_KEY`. One set later reaches only new previews; for
-  `rc`'s, `pnpm exec wrangler preview secret put <name> --name rc`.
-- **Its data:** a copy of live's, taken by hand (how: Sitefreq's [T-313](https://github.com/fallenfreq/sitefreq/blob/main/tickets/T-313-try-a-pre-release-on-a-staging-copy.md)), the sign-in sessions left out,
-  so a pre-release meets real pages and its migrations never touch live's.
-- **Only `rc`:** Cloudflare builds a preview for every branch but `main`, with no way to choose
-  which, and every preview would share staging's data. So the preview command, in the Worker's
-  build settings (Previews Base), deploys only on `rc`:
-  `if [ "$WORKERS_CI_BRANCH" = rc ]; then pnpm exec wrangler preview; else echo "Only the rc branch has a preview"; fi`
-  (`pnpm exec`, as `npx` refuses the repo, which asks for pnpm).
+  staging's, `pnpm exec wrangler preview secret put <name> --name staging`.
+- **Its data:** a copy of live's, taken by hand (how: Sitefreq's [T-313](https://github.com/fallenfreq/sitefreq/blob/main/tickets/T-313-try-a-pre-release-on-a-staging-copy.md)), the sign-in
+  sessions left out, so a new version meets real pages and its migrations never touch live's. The
+  copy wrote about 89,000 rows, most of the account's daily allowance, which live shares: refill
+  it rarely, just after midnight UTC.
 - **Version addresses:** `preview_urls` also gives each deployed version an address of its own,
   which runs on live's data. It can't sign anyone in (the provider knows only somefreq.com's), so it
   shows only what somefreq.com shows anyone.
@@ -238,9 +244,10 @@ The steps: Sitefreq's [sites doc, "Updating Sitefreq"](https://github.com/fallen
 part of them:
 
 - **The checks:** `pnpm type-check`, `pnpm lint`, `pnpm test`, `pnpm build` and `pnpm test:ui`.
-- **The deploy:** commit, push to a branch and wait for GitHub's checks, then push the same commit
-  to `main`, which deploys; watch it reach live. A change to the database goes on live as
-  "Applying a migration on live" says, before or after that push as its steps say.
+- **The deploy:** a commit of your own, pushed to a branch, or Renovate's branch once it holds a
+  real release ("Staging"): once GitHub's checks pass, push that commit to `main`, which deploys;
+  watch it reach live. A change to the database goes on live as "Applying a migration on live"
+  says, before or after that push as its steps say.
 - **The themes page** is /admin/themes. A newer Root or Dark is taken there, not by `seed:live`.
 
 ## Decisions

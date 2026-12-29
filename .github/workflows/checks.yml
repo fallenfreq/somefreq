@@ -43,3 +43,23 @@ jobs:
             - run: pnpm themes:check:local
               env:
                   CLOUDFLARE_ENV: checks
+
+    # Fails while a Sitefreq package is a pre-release, which is for staging, never live (README.md,
+    # "Staging"). A job of its own, so the checks above still read true on staging's branch; main's
+    # ruleset requires it.
+    ready-for-live:
+        name: Ready for live
+        runs-on: ubuntu-latest
+        timeout-minutes: 2
+        steps:
+            - uses: actions/checkout@v7
+            - name: No pre-release of Sitefreq
+              run: |
+                  node -e '
+                  const p = require("./package.json")
+                  const pre = Object.entries({ ...p.dependencies, ...p.devDependencies })
+                      .filter(([name, version]) => name.startsWith("@sitefreq/") && version.includes("-"))
+                  if (pre.length) {
+                      console.error("A pre-release is for staging: " + pre.map((e) => e.join("@")).join(", "))
+                      process.exit(1)
+                  }'

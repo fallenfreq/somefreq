@@ -35,6 +35,7 @@
 		"migrate:push:live": "sitefreq-migrations && wrangler d1 migrations apply DB --remote",
 		"migrate:list:staging": "sitefreq-migrations && wrangler d1 migrations list DB --remote --config wrangler.preview-migrations.toml",
 		"migrate:push:staging": "sitefreq-migrations && wrangler d1 migrations apply DB --remote --config wrangler.preview-migrations.toml",
+		"cloudflare:preview": "if [ \"$WORKERS_CI_BRANCH\" = renovate/sitefreq ]; then pnpm migrate:push:staging && wrangler preview --name staging; else echo 'Only renovate/sitefreq has a preview (README.md, \"Staging\")'; fi",
 		"seed:local": "sitefreq-seed local",
 		"seed:live": "sitefreq-seed live",
 		"themes:check:local": "sitefreq-check-themes local",
