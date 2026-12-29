@@ -132,6 +132,13 @@ The pictures people add are kept in Workers KV, in the namespace `somefreq-pictu
 `PICTURES`; its id is in `wrangler.toml`. The free plan's room, and what a restore of D1 does to them:
 Sitefreq's [hosting doc, "Pictures"](https://github.com/fallenfreq/sitefreq/blob/main/docs/hosting.md#pictures).
 
+### Drawings
+
+Pages drawn ahead of time are kept in Workers KV too, in the namespace `somefreq-drawings`, bound as
+`DRAWINGS`; its id is in `wrangler.toml`. The free plan's allowances they share with pictures, and
+what to do after a restore of D1: Sitefreq's
+[hosting doc, "Drawings"](https://github.com/fallenfreq/sitefreq/blob/main/docs/hosting.md#drawings).
+
 ### Staging
 
 Each new Sitefreq version, pre-release or real, is tried here before it goes on somefreq.com, at
@@ -150,8 +157,8 @@ search engines to leave out.
   "Ready for live", a job of the checks that `main` requires, fails while a Sitefreq package is a
   pre-release.
 - **Its settings:** `wrangler.toml`'s `previews` block, as a preview takes none of production's
-  bindings or variables: its own D1, `somefreq-staging`, and pictures storage,
-  `somefreq-staging-pictures`; signing in through the dev project's Web app ("Zitadel"). Wrangler's
+  bindings or variables: its own D1, `somefreq-staging`, and pictures and drawings storage,
+  `somefreq-staging-pictures` and `somefreq-staging-drawings`; signing in through the dev project's Web app ("Zitadel"). Wrangler's
   migrations command doesn't read the `previews` block, so the staging migrate commands name the
   database in a config of their own, `wrangler.preview-migrations.toml`; the pictures storage is
   reached by its id (`--namespace-id`).
@@ -209,8 +216,9 @@ both and overrides the variables.
 
 ### Setting it up again
 
-1. A D1 database (`wrangler d1 create`) and a KV namespace for pictures (`wrangler kv namespace create`);
-   the database's name and id, and the namespace's id, go in `wrangler.toml`.
+1. A D1 database (`wrangler d1 create`) and KV namespaces for pictures and drawings
+   (`wrangler kv namespace create`); the database's name and id, and the namespaces' ids, go in
+   `wrangler.toml`.
 2. Zitadel ("Zitadel", and Sitefreq's [auth doc, "Zitadel"](https://github.com/fallenfreq/sitefreq/blob/main/docs/auth.md#zitadel-the-current-provider)); its ids and the site's address go
    in `wrangler.toml`'s `[vars]`.
 3. The Worker: `pnpm exec wrangler deploy --env=""` makes it; then in its Settings → Builds, connect the

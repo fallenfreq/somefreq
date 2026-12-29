@@ -56,6 +56,11 @@ migrations_pattern = "gathered/**/migration.sql"
 binding = "PICTURES"
 id = "7e1adf38bc7a4c5c94e69834c6d29040"
 
+# Where pages drawn ahead of time are kept (Sitefreq's docs/hosting.md, "Drawings").
+[[kv_namespaces]]
+binding = "DRAWINGS"
+id = "0bec8cb9c4df455ebbfde2449b124cb6"
+
 # What each one is, and where the secrets are: README.md, "Settings".
 [vars]
 # Mail, unused yet.
@@ -67,8 +72,8 @@ OIDC_CLIENT_ID = "393641495095256560"
 APP_ORIGINS = "https://somefreq.com"
 ZITADEL_PROJECT_ID = "282310388651981429"
 
-# Staging: the preview named `staging` (README.md, "Staging"), with a database and pictures storage
-# of its own, filled from a copy of live, so a pre-release never touches live's. A preview takes
+# Staging: the preview named `staging` (README.md, "Staging"), with a database, pictures and drawings
+# storage of its own, filled from a copy of live, so a pre-release never touches live's. A preview takes
 # none of the bindings or variables above, so each is written out; its secrets are the previews' own
 # (`wrangler preview base-config secret put`). Signing in through the dev project's Web app.
 [[previews.d1_databases]]
@@ -81,6 +86,10 @@ database_id = "032a599f-92a4-4be2-a10d-a2efa42463e1"
 [[previews.kv_namespaces]]
 binding = "PICTURES"
 id = "9d216e1294314e5085dc8afb9f96514e"
+
+[[previews.kv_namespaces]]
+binding = "DRAWINGS"
+id = "bac1c7940f6046e39134e8f90fe5c964"
 
 [previews.vars]
 SMTP_OUT_SERVER = "smtppro.zoho.eu"
@@ -112,9 +121,12 @@ database_id = "318217b5-0cfd-48b3-8d03-ef4a5c186d5e"
 migrations_dir = "gathered"
 migrations_pattern = "gathered/**/migration.sql"
 
-# Local only: it has no id, as wrangler makes one on this machine.
+# Local only: they have no id, as wrangler makes one on this machine.
 [[env.checks.kv_namespaces]]
 binding = "PICTURES"
+
+[[env.checks.kv_namespaces]]
+binding = "DRAWINGS"
 
 # Its address, and signing in through the dev project's Web app ("Zitadel" in README.md).
 [env.checks.vars]
