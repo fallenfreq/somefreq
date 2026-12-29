@@ -8,11 +8,6 @@ export const site: SiteSettings = {
 	navigation: SomefreqNav,
 	footer: SomefreqFooter,
 	routes: [
-		{
-			path: '/contact',
-			name: 'contact',
-			component: () => import('./views/ContactView.vue'),
-		},
 		// Earlier portfolio addresses go to the collections that hold that work.
 		{ path: '/portfolio/branding', redirect: '/c/branding' },
 		{ path: '/portfolio/web-design', redirect: '/c/software-development' },

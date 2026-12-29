@@ -15,8 +15,8 @@ demo among them). How a site is built, and what it can use: Sitefreq's
    but signing in and the signed-in API fail. What each one is: "Settings".
 4. Signing in goes through the Zitadel dev project ("Zitadel").
 5. The local database: `pnpm migrate:push:local` creates it and applies the migrations (the
-   platform's and Somefreq's), and `pnpm seed:site:local` adds the collections Somefreq's menu
-   links to.
+   platform's and Somefreq's), and `pnpm seed:site:local` adds the collections and the
+   Contact page Somefreq's menu links to.
 6. `pnpm dev`, then open http://localhost:8788 and sign in as an admin: that sets up the design
    (Sitefreq's [themes doc, "A new site's design"](https://github.com/fallenfreq/sitefreq/blob/main/docs/themes.md#a-new-sites-design)). Until then
    the pages show unstyled. Somefreq's own theme, Lilac (`themes/lilac.json`), is added on the
@@ -75,7 +75,7 @@ branch.
 | `pnpm seed:live`            | The same for production D1: says what it replaces and asks first                                    |
 | `pnpm themes:check:local`   | Check what the theme tables store in local D1 (`sitefreq-check-themes`); only reads                 |
 | `pnpm themes:check:live`    | The same for production D1                                                                          |
-| `pnpm seed:site:local`      | Add Somefreq's own seed (`seed.sql`: title, menu, its collections) to local D1 where missing        |
+| `pnpm seed:site:local`      | Add Somefreq's own seed (`seed.sql`: title, menu, collections, Contact) to local D1 where missing   |
 | `pnpm seed:site:live`       | The same for production D1                                                                          |
 | `pnpm logging`              | Follow the live Worker's logs (`wrangler tail`)                                                     |
 
