@@ -1,5 +1,5 @@
 -- Somefreq's own seed: its title and menu, and what the menu links to, published: its collections,
--- empty, and the Contact page. What's there already is left as it is: a title or menu changed since
+-- empty, the Contact page and its page frame. What's there already is left as it is: a title or menu changed since
 -- on /admin/data, a collection or page whose address is taken. Somefreq's alone; the platform's seed
 -- (sitefreq-seed) doesn't know it.
 --   local: pnpm seed:site:local
@@ -14,3 +14,9 @@ INSERT OR IGNORE INTO site_pages (slug, name, published, content_json, created_a
 INSERT OR IGNORE INTO site_data (entry_id, value, version, saved_from) VALUES
   ('siteTitle', '"somefreq"', 1, '00000000-0000-4000-8000-000000000000'),
   ('mainMenu', '[{"title":"Contact","icon":"info","to":"/contact"},{"title":"Portfolio","icon":"dashboard","children":[{"title":"Branding","icon":"view_comfy","to":"/c/branding"},{"title":"Software Development","icon":"view_comfy","to":"/c/software-development"}]},{"title":"Demo","icon":"science","children":[{"title":"Editor","icon":"edit_note","to":"/demo/editor"},{"title":"Map","icon":"map","to":"/demo/map"}]}]', 1, '00000000-0000-4000-8000-000000000000');
+
+-- The page frame every page is in unless it chooses another: Somefreq's nav (somefreq-nav), the page's
+-- place (frame-page) and its footer (somefreq-footer, edge to edge), by their ids (src/site.ts, and
+-- frame-page's in @sitefreq/shared/pageFrames). A site with a default already keeps its own.
+INSERT OR IGNORE INTO site_pages (slug, name, published, is_frame, is_default_frame, content_json, created_at, updated_at) VALUES
+  ('main-frame', 'Main frame', 0, 1, 1, '{"type":"doc","content":[{"type":"b3e5d1a8-4c70-4f2b-9d6e-8a1c0f7e3b59"},{"type":"7d1f4c0e-52a9-4b3d-8f16-c9a0e7b25d34"},{"type":"5a9c2e74-1d8b-4e36-a0f7-c4b6d93e1f08","attrs":{"class":"sl-bleed"}}]}', unixepoch(), unixepoch());

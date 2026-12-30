@@ -1,12 +1,14 @@
 <template>
-	<SiteNav :items="siteData.mainMenu">
-		<template #brand>
-			<MothBrand />
-		</template>
-		<template #end>
-			<DarkModeSwitch />
-		</template>
-	</SiteNav>
+	<header style="inline-size: 100%">
+		<SiteNav :items="siteData.mainMenu">
+			<template #brand>
+				<MothBrand />
+			</template>
+			<template #end>
+				<DarkModeSwitch />
+			</template>
+		</SiteNav>
+	</header>
 </template>
 
 <script setup lang="ts">

@@ -54,6 +54,17 @@ test('the moth logo goes home', async ({ page }) => {
 	await expect(page).toHaveURL(/\/$/)
 })
 
+// Its page frame (seed.sql), which holds both: the platform's own nav and footer show nowhere.
+test('its own nav and footer are round its pages', async ({ page }) => {
+	await page.goto('/contact')
+	await expect(
+		page.getByRole('banner').getByRole('link', { name: 'somefreq home' }),
+	).toBeVisible()
+	await expect(page.getByRole('contentinfo').getByRole('link', { name: /^GitHub/ })).toBeVisible()
+	await expect(page.getByRole('navigation', { name: 'Main' })).toHaveCount(1)
+	await expect(page.getByRole('contentinfo')).toHaveCount(1)
+})
+
 test('opening a page logs nothing', async ({ page }) => {
 	const logged: string[] = []
 	page.on('console', (message) => {
