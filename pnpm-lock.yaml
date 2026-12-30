@@ -198,11 +198,11 @@ importers:
         specifier: ^1.16.8
         version: 1.16.10
       '@sitefreq/api':
-        specifier: 0.7.0
-        version: 0.7.0(@types/ws@8.5.10)(drizzle-orm@1.0.0-rc.4(@cloudflare/workers-types@4.20250906.0)(zod@4.6.5))(typescript@6.0.3)(vue-router@5.4.0(@vue/compiler-sfc@3.5.43)(esbuild@0.28.2)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.43(typescript@6.0.3)))(rolldown@1.0.2)(vite@8.0.14(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))(vue@3.5.43(typescript@6.0.3)))(wrangler@4.176.0(@types/node@24.19.5))(zod@4.6.5)
+        specifier: 0.7.2
+        version: 0.7.2(@types/ws@8.5.10)(drizzle-orm@1.0.0-rc.4(@cloudflare/workers-types@4.20250906.0)(zod@4.6.5))(typescript@6.0.3)(vue-router@5.4.0(@vue/compiler-sfc@3.5.43)(esbuild@0.28.2)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.43(typescript@6.0.3)))(rolldown@1.0.2)(vite@8.0.14(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))(vue@3.5.43(typescript@6.0.3)))(wrangler@4.176.0(@types/node@24.19.5))(zod@4.6.5)
       '@sitefreq/client':
-        specifier: 0.7.0
-        version: 0.7.0(@oxc-project/types@0.132.0)(@tanstack/vue-query@5.87.1(vue@3.5.43(typescript@6.0.3)))(@types/ws@8.5.10)(drizzle-orm@1.0.0-rc.4(@cloudflare/workers-types@4.20250906.0)(zod@4.6.5))(esbuild@0.28.2)(lightningcss@1.33.0)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.43(typescript@6.0.3)))(rolldown@1.0.2)(typescript@6.0.3)(vite@8.0.14(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))(vue-router@5.4.0(@vue/compiler-sfc@3.5.43)(esbuild@0.28.2)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.43(typescript@6.0.3)))(rolldown@1.0.2)(vite@8.0.14(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))(vue@3.5.43(typescript@6.0.3)))(vue@3.5.43(typescript@6.0.3))(wrangler@4.176.0(@types/node@24.19.5))(zod@4.6.5)
+        specifier: 0.7.2
+        version: 0.7.2(@oxc-project/types@0.132.0)(@tanstack/vue-query@5.87.1(vue@3.5.43(typescript@6.0.3)))(@types/ws@8.5.10)(drizzle-orm@1.0.0-rc.4(@cloudflare/workers-types@4.20250906.0)(zod@4.6.5))(esbuild@0.28.2)(lightningcss@1.33.0)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.43(typescript@6.0.3)))(rolldown@1.0.2)(typescript@6.0.3)(vite@8.0.14(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))(vue-router@5.4.0(@vue/compiler-sfc@3.5.43)(esbuild@0.28.2)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.43(typescript@6.0.3)))(rolldown@1.0.2)(vite@8.0.14(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))(vue@3.5.43(typescript@6.0.3)))(vue@3.5.43(typescript@6.0.3))(wrangler@4.176.0(@types/node@24.19.5))(zod@4.6.5)
       '@tanstack/vue-query':
         specifier: ^5.87.1
         version: 5.87.1(vue@3.5.43(typescript@6.0.3))
@@ -229,11 +229,11 @@ importers:
         specifier: ^1.63.0
         version: 1.63.0
       '@sitefreq/eslint-config':
-        specifier: 0.7.0
-        version: 0.7.0(@typescript-eslint/parser@8.60.0(eslint@9.35.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@typescript-eslint/utils@8.60.0(eslint@9.35.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@9.35.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
+        specifier: 0.7.2
+        version: 0.7.2(@typescript-eslint/parser@8.60.0(eslint@9.35.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@typescript-eslint/utils@8.60.0(eslint@9.35.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@9.35.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
       '@sitefreq/tsconfig':
-        specifier: 0.7.0
-        version: 0.7.0(typescript@6.0.3)
+        specifier: 0.7.2
+        version: 0.7.2(typescript@6.0.3)
       '@tsconfig/node24':
         specifier: 24.0.6
         version: 24.0.6
@@ -331,6 +331,9 @@ packages:
   '@babel/types@8.0.6':
     resolution: {integrity: sha512-c+xgSWboV2pdwXP67BUWDVRHi2BO5Q3KwxyFVs7taVTY+fsK47/L51ZXQoV9rozHJDNHvJ4v4WEsI/IlxV2l2A==}
     engines: {node: ^22.18.0 || >=24.11.0}
+
+  '@cfworker/json-schema@4.2.0':
+    resolution: {integrity: sha512-k6JlpjyFdPKZt9C1FjL2DXIh8ntcPIaPOjlhjv/XvqF5usnJAFaHw3yXB8WOTO9OIjaw40S6Uzfhx7E0ILHzsw==}
 
   '@cloudflare/kv-asset-handler@0.5.1':
     resolution: {integrity: sha512-48OysfSW3MkQY1XjkhkpPkgrEkOvgfoyHzA2eyX5wpzFpijC02uWigv3hkNdJdT3C7ybW/U17yYHXeR68pLeww==}
@@ -1146,8 +1149,8 @@ packages:
     resolution: {integrity: sha512-P1Cz1dWaFfR4IR+U13mqqiGsLFf1KbayybWwdd2vfctdV6hDpUkgCY0nKOLLTMSoRd/jJNjtbqzf13K8DCCXQw==}
     engines: {node: '>=18'}
 
-  '@sitefreq/api@0.7.0':
-    resolution: {integrity: sha512-Wkbl0N5CTyVw/Y9UraFxLQuOKA1Rilm0adSMKAh22u65cHoywb2BCbyZVmjEpuCguLiSIdNDQoAjOEMZYOoWYA==}
+  '@sitefreq/api@0.7.2':
+    resolution: {integrity: sha512-Wm0YUkS4siOgIho3JxCOGewE1L7jCbyOMXxMGFMlg2644Qsfqsw2dxdciLn0DXkm997tmeRpeCzNRYj7vwal0A==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -1157,8 +1160,8 @@ packages:
       wrangler: ^4.176.0
       zod: ^4.6.5
 
-  '@sitefreq/client@0.7.0':
-    resolution: {integrity: sha512-vI8UeakjapBifBPcFVIDJYOLPL6NilQKXltUWchu3yK/5PTtBObTqeXA/kl0xCFBFqFUBbTsWApkICLUnXYtRw==}
+  '@sitefreq/client@0.7.2':
+    resolution: {integrity: sha512-ZeR7nt+O4yqb6wq6wL5pW24e4p7QWh86IJ+y2vjSfsSdDvgPDHqx7mWbR20U0XKuSDuqLMib2YDBd4NpauTGZw==}
     engines: {node: '>=24'}
     peerDependencies:
       '@tanstack/vue-query': ^5.87.1
@@ -1173,19 +1176,19 @@ packages:
     resolution: {integrity: sha512-NxlwoYctXW0+QJY1AgduU5kxdgIi8eV4hFf3TP/zQhL22q4ufjuU1iS7apyDVaG0q2S/An+Q/YyOGwcjMfx51w==}
     engines: {node: '>=24'}
 
-  '@sitefreq/eslint-config@0.7.0':
-    resolution: {integrity: sha512-SWvoP0jRWlBikuGMFRovhX+jkVTStAXAoSlMix4ax/uZEVEUrg+w10ziJo4IhlVswAjlfkLjBg/b6k/+1fMBKQ==}
+  '@sitefreq/eslint-config@0.7.2':
+    resolution: {integrity: sha512-r680PBY/eYnGHIkCrA99axFij504nL7qZ1S1OB+yy6j77Q4i+F47pYDRX+YqqZgFIIbY41illm+xz+KkycIX0g==}
     engines: {node: '>=24'}
     peerDependencies:
       eslint: ^9.35.0
       typescript: ~6.0.3
 
-  '@sitefreq/shared@0.7.0':
-    resolution: {integrity: sha512-ZmUlL4knmrTAAHSBzqICoAhtsAUzg51598h8kA9kvxf307q5fiH7WaoQ3fpP5bMtwpgUvmIBq7lkoLAPGdI1eQ==}
+  '@sitefreq/shared@0.7.2':
+    resolution: {integrity: sha512-sFS5pcL7Fln8rjrjMmEr+y/H2B37FVr8lZ1ndDUheg9okfVOOJYPvYCHpa97r9wEwEyFEXJXyNqfUZZ0UFixXg==}
     engines: {node: '>=24'}
 
-  '@sitefreq/tsconfig@0.7.0':
-    resolution: {integrity: sha512-/r3fvhj1Ozp6hog7jjU806ktU/s1KwNepu/uPHaQQXnuUkrf0gZI1YaCBqodDd93sOzxGzS5EVgoGfcIW6SH7A==}
+  '@sitefreq/tsconfig@0.7.2':
+    resolution: {integrity: sha512-F5/PajYelCcqlzt5LKhOfy3AfrVfths4bk5X5hvEFjJQkywq2KNU4echb7BXE8bvCtsJ/neYQM066oTBh+9cnQ==}
     peerDependencies:
       typescript: ~6.0.3
 
@@ -3690,6 +3693,8 @@ snapshots:
       '@babel/helper-string-parser': 8.0.6
       '@babel/helper-validator-identifier': 8.0.6
 
+  '@cfworker/json-schema@4.2.0': {}
+
   '@cloudflare/kv-asset-handler@0.5.1': {}
 
   '@cloudflare/unenv-preset@2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261216.1)':
@@ -4272,11 +4277,12 @@ snapshots:
 
   '@sindresorhus/is@7.2.0': {}
 
-  '@sitefreq/api@0.7.0(@types/ws@8.5.10)(drizzle-orm@1.0.0-rc.4(@cloudflare/workers-types@4.20250906.0)(zod@4.6.5))(typescript@6.0.3)(vue-router@5.4.0(@vue/compiler-sfc@3.5.43)(esbuild@0.28.2)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.43(typescript@6.0.3)))(rolldown@1.0.2)(vite@8.0.14(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))(vue@3.5.43(typescript@6.0.3)))(wrangler@4.176.0(@types/node@24.19.5))(zod@4.6.5)':
+  '@sitefreq/api@0.7.2(@types/ws@8.5.10)(drizzle-orm@1.0.0-rc.4(@cloudflare/workers-types@4.20250906.0)(zod@4.6.5))(typescript@6.0.3)(vue-router@5.4.0(@vue/compiler-sfc@3.5.43)(esbuild@0.28.2)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.43(typescript@6.0.3)))(rolldown@1.0.2)(vite@8.0.14(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))(vue@3.5.43(typescript@6.0.3)))(wrangler@4.176.0(@types/node@24.19.5))(zod@4.6.5)':
     dependencies:
+      '@cfworker/json-schema': 4.2.0
       '@eslint/css-tree': 4.1.2
       '@sitefreq/design-system': 0.3.0
-      '@sitefreq/shared': 0.7.0
+      '@sitefreq/shared': 0.7.2
       '@tanstack/query-core': 5.87.1
       '@trpc/server': 11.28.0(@types/ws@8.5.10)(typescript@6.0.3)
       canonicalize: 5.1.0
@@ -4296,14 +4302,14 @@ snapshots:
       - fastify
       - next
 
-  '@sitefreq/client@0.7.0(@oxc-project/types@0.132.0)(@tanstack/vue-query@5.87.1(vue@3.5.43(typescript@6.0.3)))(@types/ws@8.5.10)(drizzle-orm@1.0.0-rc.4(@cloudflare/workers-types@4.20250906.0)(zod@4.6.5))(esbuild@0.28.2)(lightningcss@1.33.0)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.43(typescript@6.0.3)))(rolldown@1.0.2)(typescript@6.0.3)(vite@8.0.14(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))(vue-router@5.4.0(@vue/compiler-sfc@3.5.43)(esbuild@0.28.2)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.43(typescript@6.0.3)))(rolldown@1.0.2)(vite@8.0.14(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))(vue@3.5.43(typescript@6.0.3)))(vue@3.5.43(typescript@6.0.3))(wrangler@4.176.0(@types/node@24.19.5))(zod@4.6.5)':
+  '@sitefreq/client@0.7.2(@oxc-project/types@0.132.0)(@tanstack/vue-query@5.87.1(vue@3.5.43(typescript@6.0.3)))(@types/ws@8.5.10)(drizzle-orm@1.0.0-rc.4(@cloudflare/workers-types@4.20250906.0)(zod@4.6.5))(esbuild@0.28.2)(lightningcss@1.33.0)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.43(typescript@6.0.3)))(rolldown@1.0.2)(typescript@6.0.3)(vite@8.0.14(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))(vue-router@5.4.0(@vue/compiler-sfc@3.5.43)(esbuild@0.28.2)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.43(typescript@6.0.3)))(rolldown@1.0.2)(vite@8.0.14(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))(vue@3.5.43(typescript@6.0.3)))(vue@3.5.43(typescript@6.0.3))(wrangler@4.176.0(@types/node@24.19.5))(zod@4.6.5)':
     dependencies:
       '@babel/parser': 7.29.9
       '@floating-ui/dom': 1.7.4
       '@jsquash/webp': 1.5.0
-      '@sitefreq/api': 0.7.0(@types/ws@8.5.10)(drizzle-orm@1.0.0-rc.4(@cloudflare/workers-types@4.20250906.0)(zod@4.6.5))(typescript@6.0.3)(vue-router@5.4.0(@vue/compiler-sfc@3.5.43)(esbuild@0.28.2)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.43(typescript@6.0.3)))(rolldown@1.0.2)(vite@8.0.14(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))(vue@3.5.43(typescript@6.0.3)))(wrangler@4.176.0(@types/node@24.19.5))(zod@4.6.5)
+      '@sitefreq/api': 0.7.2(@types/ws@8.5.10)(drizzle-orm@1.0.0-rc.4(@cloudflare/workers-types@4.20250906.0)(zod@4.6.5))(typescript@6.0.3)(vue-router@5.4.0(@vue/compiler-sfc@3.5.43)(esbuild@0.28.2)(pinia@3.0.4(typescript@6.0.3)(vue@3.5.43(typescript@6.0.3)))(rolldown@1.0.2)(vite@8.0.14(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))(vue@3.5.43(typescript@6.0.3)))(wrangler@4.176.0(@types/node@24.19.5))(zod@4.6.5)
       '@sitefreq/design-system': 0.3.0
-      '@sitefreq/shared': 0.7.0
+      '@sitefreq/shared': 0.7.2
       '@tanstack/vue-query': 5.87.1(vue@3.5.43(typescript@6.0.3))
       '@tiptap/core': 3.35.3(@tiptap/pm@3.35.3)
       '@tiptap/extension-blockquote': 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)
@@ -4383,7 +4389,7 @@ snapshots:
     dependencies:
       mdn-data: 2.37.2
 
-  '@sitefreq/eslint-config@0.7.0(@typescript-eslint/parser@8.60.0(eslint@9.35.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@typescript-eslint/utils@8.60.0(eslint@9.35.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@9.35.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)':
+  '@sitefreq/eslint-config@0.7.2(@typescript-eslint/parser@8.60.0(eslint@9.35.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@typescript-eslint/utils@8.60.0(eslint@9.35.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@9.35.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@eslint/js': 9.35.0
       '@eslint/json': 0.12.0
@@ -4404,7 +4410,7 @@ snapshots:
       - eslint-plugin-import
       - supports-color
 
-  '@sitefreq/shared@0.7.0':
+  '@sitefreq/shared@0.7.2':
     dependencies:
       '@eslint/css-tree': 4.1.2
       '@sitefreq/design-system': 0.3.0
@@ -4412,7 +4418,7 @@ snapshots:
       unist-util-visit: 5.2.0
       unist-util-visit-parents: 6.1.0
 
-  '@sitefreq/tsconfig@0.7.0(typescript@6.0.3)':
+  '@sitefreq/tsconfig@0.7.2(typescript@6.0.3)':
     dependencies:
       '@tsconfig/strictest': 2.0.8
       typescript: 6.0.3
