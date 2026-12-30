@@ -157,8 +157,9 @@ search engines to leave out.
   "Ready for live", a job of the checks that `main` requires, fails while a Sitefreq package is a
   pre-release.
 - **Its settings:** `wrangler.toml`'s `previews` block, as a preview takes none of production's
-  bindings or variables: its own D1, `somefreq-staging`, and pictures and drawings storage,
-  `somefreq-staging-pictures` and `somefreq-staging-drawings`; signing in through the dev project's Web app ("Zitadel"). Wrangler's
+  bindings or variables: its own D1, `somefreq-staging`, pictures and drawings storage,
+  `somefreq-staging-pictures` and `somefreq-staging-drawings`, and its own count of browser problem
+  reports; signing in through the dev project's Web app ("Zitadel"). Wrangler's
   migrations command doesn't read the `previews` block, so the staging migrate commands name the
   database in a config of their own, `wrangler.preview-migrations.toml`; the pictures storage is
   reached by its id (`--namespace-id`).

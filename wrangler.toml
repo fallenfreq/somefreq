@@ -61,6 +61,13 @@ id = "7e1adf38bc7a4c5c94e69834c6d29040"
 binding = "DRAWINGS"
 id = "0bec8cb9c4df455ebbfde2449b124cb6"
 
+# At most 10 browser problem reports a minute from one address (Sitefreq's docs/hosting.md, "Problem
+# reports"). The number is Somefreq's own among the account's limiters; staging has another.
+[[ratelimits]]
+name = "PROBLEM_REPORTS"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
 # What each one is, and where the secrets are: README.md, "Settings".
 [vars]
 # Mail, unused yet.
@@ -90,6 +97,11 @@ id = "9d216e1294314e5085dc8afb9f96514e"
 [[previews.kv_namespaces]]
 binding = "DRAWINGS"
 id = "bac1c7940f6046e39134e8f90fe5c964"
+
+[[previews.ratelimits]]
+name = "PROBLEM_REPORTS"
+namespace_id = "1002"
+simple = { limit = 10, period = 60 }
 
 [previews.vars]
 SMTP_OUT_SERVER = "smtppro.zoho.eu"
@@ -127,6 +139,11 @@ binding = "PICTURES"
 
 [[env.checks.kv_namespaces]]
 binding = "DRAWINGS"
+
+[[env.checks.ratelimits]]
+name = "PROBLEM_REPORTS"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
 
 # Its address, and signing in through the dev project's Web app ("Zitadel" in README.md).
 [env.checks.vars]
