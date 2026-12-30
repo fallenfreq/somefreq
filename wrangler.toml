@@ -78,6 +78,9 @@ OIDC_ISSUER = "https://somefreq-instance-45dyjl.zitadel.cloud"
 OIDC_CLIENT_ID = "393641495095256560"
 APP_ORIGINS = "https://somefreq.com"
 ZITADEL_PROJECT_ID = "282310388651981429"
+# The admin's Logs page (Sitefreq's docs/hosting.md, "Logs"); its key is the secret CLOUDFLARE_READ_TOKEN.
+CLOUDFLARE_ACCOUNT_ID = "93a179eec1778c4efb678eab9a551bc3"
+CLOUDFLARE_WORKER_NAME = "somefreq"
 
 # Staging: the preview named `staging` (README.md, "Staging"), with a database, pictures and drawings
 # storage of its own, filled from a copy of live, so a pre-release never touches live's. A preview takes
@@ -110,6 +113,9 @@ APP_ORIGINS = "https://staging-somefreq.somefreq.workers.dev"
 OIDC_ISSUER = "https://somefreq-instance-45dyjl.zitadel.cloud"
 OIDC_CLIENT_ID = "393640438516458992"
 ZITADEL_PROJECT_ID = "282874707106082920"
+CLOUDFLARE_ACCOUNT_ID = "93a179eec1778c4efb678eab9a551bc3"
+CLOUDFLARE_WORKER_NAME = "somefreq"
+CLOUDFLARE_PREVIEW_NAME = "staging"
 
 # The browser checks' server (`start`, playwright.config.ts), never deployed: a database and build
 # of its own, so a run never replaces the dev server's design. Wrangler doesn't carry an
