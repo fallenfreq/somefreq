@@ -17,10 +17,9 @@ INSERT OR IGNORE INTO site_data (entry_id, value, version, saved_from) VALUES
 
 -- The page frame every page is in unless it chooses another: the Main frame Sitefreq gives each site, with
 -- Somefreq's nav (somefreq-nav) and footer (somefreq-footer) in place of Sitefreq's own, by their ids
--- (src/site.ts). Only while it's as Sitefreq made it: one changed since on /admin/frames is left as it is.
+-- (src/site.ts). Only while it's as Sitefreq made it, at version 1: one saved since on /admin/frames is left as it is.
 UPDATE site_pages SET
   content_json = '{"type":"doc","content":[{"type":"b3e5d1a8-4c70-4f2b-9d6e-8a1c0f7e3b59"},{"type":"7d1f4c0e-52a9-4b3d-8f16-c9a0e7b25d34"},{"type":"5a9c2e74-1d8b-4e36-a0f7-c4b6d93e1f08","attrs":{"class":"sl-bleed"}}]}',
   version = version + 1,
   updated_at = unixepoch()
-WHERE slug = 'main-frame' AND version = 1
-  AND content_json = '{"type":"doc","content":[{"type":"4b8e6d13-0f7a-4c52-9e31-a6d85c2f7b04"},{"type":"7d1f4c0e-52a9-4b3d-8f16-c9a0e7b25d34"},{"type":"e90c3a7f-6b24-4d18-8a5e-1f3d9b7c0e62","attrs":{"class":"sl-bleed"}}]}';
+WHERE slug = 'main-frame' AND version = 1;
