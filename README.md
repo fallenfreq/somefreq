@@ -105,8 +105,8 @@ commands here run as `pnpm exec wrangler …`.
   live's migrations (`pnpm migrate:push:live`), then `wrangler deploy --env=""` (`--env=""` names
   the top level, production, as the config also has the checks' environment), then the stylesheet
   stored for the new build (`sitefreq-stylesheet live`). A migration that fails stops the deploy
-  before the code goes up; nothing tells anyone yet but the failed build, in GitHub and Cloudflare
-  (Sitefreq's T-341). Node comes from `.node-version`, pnpm
+  before the code goes up. A failed build of any branch shows on the admin's Logs page, sent by the
+  queue `somefreq-deployments` ("Failed deployments" in Sitefreq's [hosting doc](https://github.com/fallenfreq/sitefreq/blob/main/docs/hosting.md#failed-deployments)). Node comes from `.node-version`, pnpm
   from `packageManager` in `package.json`. Preview builds are on, for staging ("Staging"): their own
   build settings, the same but for the preview command. Build
   watch paths: include `*`, exclude `*.md` and `.github/*`, so a push of only docs or workflows doesn't deploy. The checks
@@ -269,7 +269,7 @@ part of them:
   (`themes/`) states it in its `engines`: until then the checks fail, so the update waits for that
   commit, pushed onto Renovate's branch.
 - **A deploy that stops** (a migration that fails): the old code keeps running on the database as
-  it was. Read the build's log in Cloudflare, fix it in a new release, or put the database back by
+  it was. The admin's Logs page shows it, with the address of the build's log in Cloudflare: read it, fix it in a new release, or put the database back by
   Time Travel ("D1").
 - **The checks,** to run by hand: `pnpm type-check`, `pnpm lint`, `pnpm test`, `pnpm build` and
   `pnpm test:ui`.

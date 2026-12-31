@@ -68,6 +68,12 @@ name = "PROBLEM_REPORTS"
 namespace_id = "1001"
 simple = { limit = 10, period = 60 }
 
+# Failed builds, sent here by the queue's event subscription, shown on the admin's Logs page
+# (Sitefreq's docs/hosting.md, "Failed deployments"). The queue and the subscription
+# (somefreq-failed-deployments, build.failed only) are made with wrangler, not here.
+[[queues.consumers]]
+queue = "somefreq-deployments"
+
 # What each one is, and where the secrets are: README.md, "Settings".
 [vars]
 # Mail, unused yet.
