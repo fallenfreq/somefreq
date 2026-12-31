@@ -105,8 +105,8 @@ commands here run as `pnpm exec wrangler …`.
   live's migrations (`pnpm migrate:push:live`), then `wrangler deploy --env=""` (`--env=""` names
   the top level, production, as the config also has the checks' environment), then the stylesheet
   stored for the new build (`sitefreq-stylesheet live`). A migration that fails stops the deploy
-  before the code goes up, and Cloudflare's notification for a failed build says so (the
-  account's Notifications, "Workers Builds"). Node comes from `.node-version`, pnpm
+  before the code goes up; nothing tells anyone yet but the failed build, in GitHub and Cloudflare
+  (Sitefreq's T-341). Node comes from `.node-version`, pnpm
   from `packageManager` in `package.json`. Preview builds are on, for staging ("Staging"): their own
   build settings, the same but for the preview command. Build
   watch paths: include `*`, exclude `*.md` and `.github/*`, so a push of only docs or workflows doesn't deploy. The checks
@@ -159,10 +159,11 @@ search engines to leave out.
   nothing. The build's key has D1 Edit for the migrations.
 - **Going live, by itself:** with Sitefreq's go-live preset, Renovate's
   pull request merges itself (GitHub's auto-merge, allowed in the repo's settings) once the checks
-  `main` requires pass, staging's build among them ("Workers Builds: somefreq", so a release's
-  migrations have applied on staging first), and the deploy takes it live. "Ready for live", one of those checks, fails
+  `main` requires pass, and the deploy takes it live. "Ready for live", one of those checks, fails
   while a Sitefreq package is a pre-release, so a pre-release stays on staging until a real release
-  follows it.
+  follows it; on Renovate's branch it also waits for staging's build of the same commit ("Workers
+  Builds: somefreq"), so a release's migrations have applied on staging first. Only Renovate's
+  update needs that: anything else is merged by a person, and a text-only change has no build.
 - **Its settings:** `wrangler.toml`'s `previews` block, as a preview takes none of production's
   bindings or variables: its own D1, `somefreq-staging`, pictures and drawings storage,
   `somefreq-staging-pictures` and `somefreq-staging-drawings`, and its own count of browser problem
