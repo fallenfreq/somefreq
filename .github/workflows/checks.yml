@@ -50,7 +50,10 @@ jobs:
     ready-for-live:
         name: Ready for live
         runs-on: ubuntu-latest
-        timeout-minutes: 2
+        timeout-minutes: 20
+        permissions:
+            contents: read
+            checks: read
         steps:
             - uses: actions/checkout@v7
             - name: No pre-release of Sitefreq
@@ -63,3 +66,15 @@ jobs:
                       console.error("A pre-release is for staging: " + pre.map((e) => e.join("@")).join(", "))
                       process.exit(1)
                   }'
+            # Renovate's update merges itself, so it waits for staging's build of the same commit,
+            # which applies its migrations to staging first (README.md, "Going live, by itself").
+            # Other changes are merged by a person, and Cloudflare skips building text-only ones.
+            - name: Staging has built it
+              if: github.ref_name == 'renovate/sitefreq'
+              uses: lewagon/wait-on-check-action@369769072fe522a3a8a85c03c96af1e5242a1994 # v1.9.1
+              with:
+                  ref: ${{ github.sha }}
+                  check-name: 'Workers Builds: somefreq'
+                  repo-token: ${{ secrets.GITHUB_TOKEN }}
+                  allowed-conclusions: success
+                  checks-discovery-timeout: 300
