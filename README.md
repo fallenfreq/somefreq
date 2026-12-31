@@ -101,9 +101,12 @@ commands here run as `pnpm exec wrangler …`.
   (`$workers.cpuTimeMs`). The account is on the free plan: 10 ms of CPU a request; waiting on D1
   doesn't count.
 - **Built by Cloudflare** (Workers Builds) from GitHub's `fallenfreq/somefreq` on every push to
-  `main`: root directory `/`, build command `pnpm build`, deploy command
-  `pnpm exec wrangler deploy --env=""` (the repo's own wrangler; `--env=""` names the top level,
-  production, as the config also has the checks' environment). Node comes from `.node-version`, pnpm
+  `main`: root directory `/`, build command `pnpm build`, deploy command `pnpm cloudflare:deploy`:
+  live's migrations (`pnpm migrate:push:live`), then `wrangler deploy --env=""` (`--env=""` names
+  the top level, production, as the config also has the checks' environment), then the stylesheet
+  stored for the new build (`sitefreq-stylesheet live`). A migration that fails stops the deploy
+  before the code goes up, and Cloudflare's notification for a failed build says so (the
+  account's Notifications, "Workers Builds"). Node comes from `.node-version`, pnpm
   from `packageManager` in `package.json`. Preview builds are on, for staging ("Staging"): their own
   build settings, the same but for the preview command. Build
   watch paths: include `*`, exclude `*.md` and `.github/*`, so a push of only docs or workflows doesn't deploy. The checks
@@ -147,15 +150,19 @@ Each new Sitefreq version, pre-release or real, is tried here before it goes on 
 search engines to leave out.
 
 - **Kept by Renovate:** its app keeps the branch `renovate/sitefreq` at `main` plus the newest
-  Sitefreq (`renovate.json`, which extends Sitefreq's preset and leaves every other package alone).
+  Sitefreq (`renovate.json`, which extends Sitefreq's go-live preset, itself built on its staging
+  one, and leaves every other package alone).
   Its dependency dashboard is an issue in the repo, with a box to run it now.
 - **Built by Cloudflare:** the preview command in the Worker's build settings (Previews Base) is
   `pnpm cloudflare:preview`. On `renovate/sitefreq` that applies staging's migrations
   (`pnpm migrate:push:staging`) and puts the preview named `staging` up; on any other branch it does
   nothing. The build's key has D1 Edit for the migrations.
-- **Going live:** once the branch holds a real release, it goes live as "Updating Sitefreq" says.
-  "Ready for live", a job of the checks that `main` requires, fails while a Sitefreq package is a
-  pre-release.
+- **Going live, by itself:** with Sitefreq's go-live preset, Renovate's
+  pull request merges itself (GitHub's auto-merge, allowed in the repo's settings) once the checks
+  `main` requires pass, staging's build among them ("Workers Builds: somefreq", so a release's
+  migrations have applied on staging first), and the deploy takes it live. "Ready for live", one of those checks, fails
+  while a Sitefreq package is a pre-release, so a pre-release stays on staging until a real release
+  follows it.
 - **Its settings:** `wrangler.toml`'s `previews` block, as a preview takes none of production's
   bindings or variables: its own D1, `somefreq-staging`, pictures and drawings storage,
   `somefreq-staging-pictures` and `somefreq-staging-drawings`, and its own count of browser problem
@@ -234,10 +241,10 @@ both and overrides the variables.
 
 ## Applying a migration on live
 
-The steps, and the rules a migration follows: Sitefreq's
-[database doc, "Applying a migration on live"](https://github.com/fallenfreq/sitefreq/blob/main/docs/database.md#applying-a-migration-on-live), run
-from this repo's root, with the owner's go-ahead for each one that writes to live. Somefreq's
-database is `somefreq` (for its Time Travel bookmark).
+The deploy applies them ("The Worker"); what that means for writing one, and putting the database
+back: Sitefreq's
+[database doc, "Applying a migration on live"](https://github.com/fallenfreq/sitefreq/blob/main/docs/database.md#applying-a-migration-on-live).
+Somefreq's database is `somefreq` (for Time Travel).
 
 **A change to Somefreq's own tables** (`server/schemas`): `pnpm migrate`, then read the SQL against
 Sitefreq's [database doc, "How we use it", "Migrations"](https://github.com/fallenfreq/sitefreq/blob/main/docs/database.md#how-we-use-it), and finish it by hand where that says to. When it
@@ -245,20 +252,26 @@ rebuilds a table or moves rows, try it on a copy first: copy `.wrangler/state/v3
 `<copy>/v3/d1` in a scratch folder; `pnpm migrate:list:local --persist-to <copy>` (it gathers
 first) must show only the new migration (a wrong path makes an empty database and lists them all).
 Apply it there (`pnpm exec wrangler d1 migrations apply DB --local --persist-to <copy>`, gathered
-already) and check every row it should keep is kept. Then `pnpm migrate:push:local`, its checks locally (as
-that doc's last step), and live by those steps.
+already) and check every row it should keep is kept. Then `pnpm migrate:push:local`, and the
+change goes live with the push that carries it.
 
 ## Updating Sitefreq
 
 The steps: Sitefreq's [sites doc, "Updating Sitefreq"](https://github.com/fallenfreq/sitefreq/blob/main/docs/sites.md#updating-sitefreq). Somefreq's
 part of them:
 
-- **The checks:** `pnpm type-check`, `pnpm lint`, `pnpm test`, `pnpm build` and `pnpm test:ui`.
-- **The deploy:** a commit of your own, pushed to a branch, or Renovate's branch once it holds a
-  real release ("Staging"): once GitHub's checks pass, push that commit to `main`, which deploys;
-  watch it reach live. A change to the database goes on live as "Applying a migration on live"
-  says, before or after that push as its steps say.
-- **The themes page** is /admin/themes. A newer Root or Dark is taken there, not by `seed:live`.
+- **By itself:** a real release goes live with no one's help ("Staging", "Going live, by itself"):
+  staging takes it, GitHub's checks pass, Renovate's pull request merges itself, and the deploy
+  applies its migrations, puts the code up and stores the stylesheet ("The Worker").
+- **What stays by hand:** a newer Root or Dark is taken on the themes page, /admin/themes, not by
+  `seed:live`. When a release raises Sitefreq's last change for themes, Somefreq's own theme
+  (`themes/`) states it in its `engines`: until then the checks fail, so the update waits for that
+  commit, pushed onto Renovate's branch.
+- **A deploy that stops** (a migration that fails): the old code keeps running on the database as
+  it was. Read the build's log in Cloudflare, fix it in a new release, or put the database back by
+  Time Travel ("D1").
+- **The checks,** to run by hand: `pnpm type-check`, `pnpm lint`, `pnpm test`, `pnpm build` and
+  `pnpm test:ui`.
 
 ## Decisions
 

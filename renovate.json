@@ -1,6 +1,6 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": ["github>fallenfreq/sitefreq//renovate/site"],
+	"extends": ["github>fallenfreq/sitefreq//renovate/go-live"],
 	"dependencyDashboard": { "enabled": true },
 	"packageRules": [
 		{
