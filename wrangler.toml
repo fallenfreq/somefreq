@@ -4,7 +4,7 @@
 name = "somefreq"
 # The platform's server, with Somefreq's settings.
 main = "server/index.ts"
-compatibility_date = "2024-08-29"
+compatibility_date = "2026-12-01"
 # will slow down cold starts
 compatibility_flags = [
   "nodejs_compat"
@@ -76,9 +76,6 @@ queue = "somefreq-deployments"
 
 # What each one is, and where the secrets are: README.md, "Settings".
 [vars]
-# Mail, unused yet.
-SMTP_OUT_SERVER = "smtppro.zoho.eu"
-SMTP_OUT_PORT_TLS = "587"
 # Signing in (Sitefreq's docs/auth.md, "Settings").
 OIDC_ISSUER = "https://somefreq-instance-45dyjl.zitadel.cloud"
 OIDC_CLIENT_ID = "393641495095256560"
@@ -113,8 +110,6 @@ namespace_id = "1002"
 simple = { limit = 10, period = 60 }
 
 [previews.vars]
-SMTP_OUT_SERVER = "smtppro.zoho.eu"
-SMTP_OUT_PORT_TLS = "587"
 APP_ORIGINS = "https://staging-somefreq.somefreq.workers.dev"
 OIDC_ISSUER = "https://somefreq-instance-45dyjl.zitadel.cloud"
 OIDC_CLIENT_ID = "393640438516458992"
@@ -159,8 +154,6 @@ simple = { limit = 10, period = 60 }
 
 # Its address, and signing in through the dev project's Web app ("Zitadel" in README.md).
 [env.checks.vars]
-SMTP_OUT_SERVER = "smtppro.zoho.eu"
-SMTP_OUT_PORT_TLS = "587"
 APP_ORIGINS = "http://localhost:8792"
 DEV_INSECURE_COOKIES = "true"
 OIDC_ISSUER = "https://somefreq-instance-45dyjl.zitadel.cloud"

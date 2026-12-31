@@ -3,9 +3,6 @@
 
 GOOGLE_MAPS_API_KEY = ""
 
-# Mail, unused yet
-SMTP_PASSWORD = ""
-
 # Signing in, with the dev project's Web app (Sitefreq's docs/auth.md, "Settings")
 OIDC_CLIENT_ID = ""
 OIDC_CLIENT_SECRET = ""

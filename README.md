@@ -194,7 +194,6 @@ both and overrides the variables.
 | `OIDC_*`, `APP_ORIGINS`, `SESSION_SECRET*`, `ZITADEL_PROJECT_ID`, `DEV_INSECURE_COOKIES` | Signing in: Sitefreq's [auth doc, "Settings"](https://github.com/fallenfreq/sitefreq/blob/main/docs/auth.md#settings); Somefreq's ids in "Zitadel"                                                           |
 | `ZITADEL_CLIENT_ID`, `ZITADEL_CLIENT_SECRET`, `ZITADEL_INTROSPECTION_ENDPOINT`           | The old sign-in's, unused: "Zitadel"                                                                                                                                                                         |
 | `GOOGLE_MAPS_API_KEY` (secret)                                                           | Somefreq's map's key, given to signed-in users. Without it only the map stops, saying it isn't set up                                                                                                        |
-| `SMTP_OUT_SERVER`, `SMTP_OUT_PORT_TLS`, `SMTP_PASSWORD` (secret)                         | Mail through Zoho, for when the app sends email; nothing reads them yet                                                                                                                                      |
 | `CLOUDFLARE_*`, `CLOUDFLARE_READ_TOKEN` (secret)                                         | The admin's Logs page: Sitefreq's [hosting doc, "Logs"](https://github.com/fallenfreq/sitefreq/blob/main/docs/hosting.md#logs); the key is the account token "Somefreq: read logs", set for live and staging |
 
 ### Zitadel
