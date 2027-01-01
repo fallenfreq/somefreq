@@ -81,7 +81,8 @@ OIDC_ISSUER = "https://somefreq-instance-45dyjl.zitadel.cloud"
 OIDC_CLIENT_ID = "393641495095256560"
 APP_ORIGINS = "https://somefreq.com"
 ZITADEL_PROJECT_ID = "282310388651981429"
-# The admin's Logs page (Sitefreq's docs/hosting.md, "Logs"); its key is the secret CLOUDFLARE_READ_TOKEN.
+# The site's key to its host (Sitefreq's docs/hosting.md, "The site's key to its host"): the secret
+# CLOUDFLARE_RUNTIME_TOKEN, with these.
 CLOUDFLARE_ACCOUNT_ID = "93a179eec1778c4efb678eab9a551bc3"
 CLOUDFLARE_WORKER_NAME = "somefreq"
 

@@ -101,11 +101,10 @@ commands here run as `pnpm exec wrangler …`.
   (`$workers.cpuTimeMs`). The account is on the free plan: 10 ms of CPU a request; waiting on D1
   doesn't count.
 - **Built by Cloudflare** (Workers Builds) from GitHub's `fallenfreq/somefreq` on every push to
-  `main`: root directory `/`, build command `pnpm build`, deploy command `pnpm cloudflare:deploy`:
-  live's migrations (`pnpm migrate:push:live`), then `wrangler deploy --env=""` (`--env=""` names
-  the top level, production, as the config also has the checks' environment), then the stylesheet
-  stored for the new build (`sitefreq-stylesheet live`). A migration that fails stops the deploy
-  before the code goes up. A failed build of any branch shows on the admin's Logs page, sent by the
+  `main`: root directory `/`, build command `pnpm build`, deploy command `pnpm cloudflare:deploy`,
+  which is Sitefreq's `sitefreq-deploy`: live's migrations, the code, the stylesheet stored for the
+  new build and the failed-build subscription (Sitefreq's [hosting doc, "The Worker"](https://github.com/fallenfreq/sitefreq/blob/main/docs/hosting.md#the-worker)).
+  A migration that fails stops the deploy before the code goes up. A failed build of any branch shows on the admin's Logs page, sent by the
   queue `somefreq-deployments` ("Failed deployments" in Sitefreq's [hosting doc](https://github.com/fallenfreq/sitefreq/blob/main/docs/hosting.md#failed-deployments)). Node comes from `.node-version`, pnpm
   from `packageManager` in `package.json`. Preview builds are on, for staging ("Staging"): their own
   build settings, the same but for the preview command. Build
@@ -154,9 +153,8 @@ search engines to leave out.
   one, and leaves every other package alone).
   Its dependency dashboard is an issue in the repo, with a box to run it now.
 - **Built by Cloudflare:** the preview command in the Worker's build settings (Previews Base) is
-  `pnpm cloudflare:preview`. On `renovate/sitefreq` that applies staging's migrations
-  (`pnpm migrate:push:staging`) and puts the preview named `staging` up; on any other branch it does
-  nothing. The build's key has D1 Edit for the migrations.
+  `pnpm cloudflare:preview`, which is `sitefreq-deploy staging`. On `renovate/sitefreq` that applies
+  staging's migrations and puts the preview named `staging` up; on any other branch it does nothing. The build's key has D1 Edit for the migrations.
 - **Going live, by itself:** with Sitefreq's go-live preset, Renovate's
   pull request merges itself (GitHub's auto-merge, allowed in the repo's settings) once the checks
   `main` requires pass, and the deploy takes it live. "Ready for live", one of those checks, fails
@@ -189,12 +187,12 @@ Variables are `wrangler.toml`'s `[vars]`. Secrets are set in the dashboard or wi
 `wrangler secret put NAME`. For development, `.dev.vars` (copied from `.dev.vars.example`) holds
 both and overrides the variables.
 
-| Setting                                                                                  | What it is                                                                                                                                                                                                   |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `OIDC_*`, `APP_ORIGINS`, `SESSION_SECRET*`, `ZITADEL_PROJECT_ID`, `DEV_INSECURE_COOKIES` | Signing in: Sitefreq's [auth doc, "Settings"](https://github.com/fallenfreq/sitefreq/blob/main/docs/auth.md#settings); Somefreq's ids in "Zitadel"                                                           |
-| `ZITADEL_CLIENT_ID`, `ZITADEL_CLIENT_SECRET`, `ZITADEL_INTROSPECTION_ENDPOINT`           | The old sign-in's, unused: "Zitadel"                                                                                                                                                                         |
-| `GOOGLE_MAPS_API_KEY` (secret)                                                           | Somefreq's map's key, given to signed-in users. Without it only the map stops, saying it isn't set up                                                                                                        |
-| `CLOUDFLARE_*`, `CLOUDFLARE_READ_TOKEN` (secret)                                         | The admin's Logs page: Sitefreq's [hosting doc, "Logs"](https://github.com/fallenfreq/sitefreq/blob/main/docs/hosting.md#logs); the key is the account token "Somefreq: read logs", set for live and staging |
+| Setting                                                                                  | What it is                                                                                                                                                                                                                                                                              |
+| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `OIDC_*`, `APP_ORIGINS`, `SESSION_SECRET*`, `ZITADEL_PROJECT_ID`, `DEV_INSECURE_COOKIES` | Signing in: Sitefreq's [auth doc, "Settings"](https://github.com/fallenfreq/sitefreq/blob/main/docs/auth.md#settings); Somefreq's ids in "Zitadel"                                                                                                                                      |
+| `ZITADEL_CLIENT_ID`, `ZITADEL_CLIENT_SECRET`, `ZITADEL_INTROSPECTION_ENDPOINT`           | The old sign-in's, unused: "Zitadel"                                                                                                                                                                                                                                                    |
+| `GOOGLE_MAPS_API_KEY` (secret)                                                           | Somefreq's map's key, given to signed-in users. Without it only the map stops, saying it isn't set up                                                                                                                                                                                   |
+| `CLOUDFLARE_*`, `CLOUDFLARE_RUNTIME_TOKEN` (secret)                                      | The site's key to its host, for the admin's Logs page: Sitefreq's [hosting doc, "The site's key to its host"](https://github.com/fallenfreq/sitefreq/blob/main/docs/hosting.md#the-sites-key-to-its-host); the key is the account token "Somefreq: read logs", set for live and staging |
 
 ### Zitadel
 
@@ -230,11 +228,10 @@ both and overrides the variables.
    `wrangler.toml`.
 2. Zitadel ("Zitadel", and Sitefreq's [auth doc, "Zitadel"](https://github.com/fallenfreq/sitefreq/blob/main/docs/auth.md#zitadel-the-current-provider)); its ids and the site's address go
    in `wrangler.toml`'s `[vars]`.
-3. The Worker: `pnpm exec wrangler deploy --env=""` makes it; then in its Settings → Builds, connect the
+3. The Worker: `pnpm exec sitefreq-deploy` makes it, with its tables; then in its Settings → Builds, connect the
    GitHub repository with the settings in "The Worker". The domain comes from `routes`.
 4. The secrets ("Settings").
-5. The tables, Somefreq's own seed and its home page: `pnpm migrate:push:live`,
-   `pnpm seed:site:live`, then
+5. Somefreq's own seed and its home page: `pnpm seed:site:live`, then
    `pnpm exec wrangler d1 execute DB --remote --file default-pages/home.sql`.
 6. The design: open the site and sign in as an admin, which sets it up (Sitefreq's
    [themes doc, "A new site's design"](https://github.com/fallenfreq/sitefreq/blob/main/docs/themes.md#a-new-sites-design)). Until then its pages show unstyled.
