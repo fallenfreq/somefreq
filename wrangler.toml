@@ -74,6 +74,10 @@ simple = { limit = 10, period = 60 }
 [[queues.consumers]]
 queue = "somefreq-deployments"
 
+# Cloudflare's own email, offered on the Email page (Sitefreq's docs/hosting.md, "Email").
+[[send_email]]
+name = "EMAIL"
+
 # What each one is, and where the secrets are: README.md, "Settings".
 [vars]
 # Signing in (Sitefreq's docs/auth.md, "Settings").
@@ -109,6 +113,9 @@ id = "bac1c7940f6046e39134e8f90fe5c964"
 name = "PROBLEM_REPORTS"
 namespace_id = "1002"
 simple = { limit = 10, period = 60 }
+
+[[previews.send_email]]
+name = "EMAIL"
 
 [previews.vars]
 APP_ORIGINS = "https://staging-somefreq.somefreq.workers.dev"
